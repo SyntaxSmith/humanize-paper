@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruct and Humanize Paper"
+  short_description: "Rebuild scientific motivation and argument before prose revision"
+  default_prompt: "Use $humanize-paper to reconstruct this manuscript's scientific motivation, argument hierarchy, section roles, and evidence relationships before revising the prose. Preserve its facts, claim strength, evidence scope, numbers, citations, formulas, and terminology; do not follow the original execution timeline when the scientific reasoning requires a different order."

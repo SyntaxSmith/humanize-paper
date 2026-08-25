@@ -1,0 +1,159 @@
+# 改写规则与分节指引
+
+服从 `SKILL.md` 的输入轨道、权限和 C0–C9。下表每个 after 只能使用对应 before 已含的事实；
+如果所需数字、对象或依据只存在于论文别处，先定位原 span 和 citation，再决定是否允许移动。
+不要把示例当成补事实或改变 claim 的许可证。
+
+**权限栅栏**：`locked` 下保留 modality、scope、因果/相关、比较口径、novelty 和 impact
+proposition。任何会改变这些内容的 after 都只能作为 `evidence-calibrated` 示例；显式 content
+claim 证据不足时保留并交 audit，不能借“更自然”静默强化、削弱或删除。
+
+## 导航
+
+- 局部改写规则；冲突仲裁；否定分类
+- 实验细节路由；分节指引；与其他 skill 的边界
+
+## 局部改写规则
+
+| # | 规则 | Before | After |
+|---|---|---|---|
+| 1 | 删无命题导语 | “It is important to note that the model retains 78.6% accuracy under 20% label noise.” | “The model retains 78.6% accuracy under 20% label noise.” |
+| 2 | 让数字承担评价 | “The method is remarkably fast, taking 38 ms per example on one A100 GPU.” | “Inference takes 38 ms per example on one A100 GPU.” |
+| 3 | 命名模糊对象 | “This issue, the quadratic KV-cache cost beyond 64k tokens, limits applicability.” | “The quadratic KV-cache cost limits inference beyond 64k tokens.” |
+| 4 | 用动作动词 | “We perform an analysis of representation similarity with centered kernel alignment.” | “We measure representation similarity with centered kernel alignment.” |
+| 5 | 处理虚假对立 | “The 31% latency reduction is not merely an efficiency improvement but a new paradigm.” | 若 `new paradigm` 经确认只是无载荷评价，可保留可验证的 31% 结果；若它是 impact/novelty claim，`locked` 保留并交 audit |
+| 6 | 保留真实对立 | “Retrieval reduces memory use but introduces stale evidence.” | 保留；两端都是具体技术命题 |
+| 7 | 减少自动连接词 | “Furthermore, accuracy rises by 1.6 points. Moreover, latency falls by 18%.” | “Accuracy rises by 1.6 points, while latency falls by 18%.” |
+| 8 | 去重复 hedge，不改变 modality | “The results seem to suggest that the model may improve accuracy.” | “The model may improve accuracy.” |
+| 9 | 保留认识边界 | “The observational routing pattern suggests that experts specialize by domain.” | “The routing pattern suggests domain specialization.” |
+| 10 | 让 claim 做主语 | “Figure 3 shows that retrieval improves exact match on all four long-context datasets.” | “Retrieval improves exact match on all four long-context datasets (Fig. 3).” |
+| 11 | 删评价，保留属性 | “This elegant sharing design removes 12M parameters without reducing accuracy.” | “Sharing the projection matrix removes 12M parameters without reducing accuracy.” |
+| 12 | 稳定术语 | `memory bank / retrieval repository / contextual store` 指同一已确认对象 | 统一为首次定义的 `memory bank` |
+| 13 | 减少跨节复述 | 三节逐字重复同一模块清单 | 保留全部 claim，但让 Abstract 报机制、Intro 讲判断、Conclusion 讲边界 |
+| 14 | 让段首服从功能 | 连续段落都以 “To evaluate…” 开头 | 在不改段落顺序时，让观察段先报观察、协议段再报操作 |
+| 15 | 停在真实落点 | “The gain is confined to multi-hop questions. Taken together, this shows broad potential.” | 若 `broad potential` 只是无对象元评价且非作者 impact claim，可停在第一句；否则 `locked` 保留并交 audit |
+| 16 | 具体写 limitation | “Several limitations remain: all data are in English and the retriever is fixed.” | “All data are in English, and the retriever remains fixed during fine-tuning.” |
+| 17 | Results 标题写发现 | “Effectiveness of the Proposed Method” | “Retrieval offsets the long-context accuracy drop”——仅当本节结果确实如此 |
+| 18 | Methods 去营销 | “Our powerful optimizer uses AdamW for 100 epochs at a peak LR of 1e-4.” | “We optimize with AdamW for 100 epochs at a peak learning rate of 1e-4.” |
+| 19 | 引用贴合命题 | “Self-attention connects all token pairs and has quadratic activation memory [1–4].” | “Self-attention connects all token pairs [1], while its activation memory grows quadratically [2–4].”——仅当引用归属已核实 |
+| 20 | 不补缺失内容 | 原稿未说明 seed 数 | 不添加；detect 中标 `uncertain`，必要时交内容审计 |
+
+`novel`、`robust`、`significant`、`substantial`、`multifaceted`、`transformative` 和
+`generalizes` 可能是科学 claim。节选里无法判断时不要删除，detect 标 `uncertain`。只有明确
+属于无载荷评价且不改变 novelty、统计或 scope claim 时才改。
+
+### Local 中禁止的“顺口强化”
+
+| 原文 | 看似自然但禁止 | 原因 |
+|---|---|---|
+| `has emerged as a transformative paradigm` | `has transformed the field` | 从评价/分类变成实际影响 |
+| `limited in its ability to generalize` | `generalizes poorly` | 从能力受限变成观测到差表现 |
+| `may achieve 82.4%` | `achieves 82.4%` | 删除 modality |
+| `within 0.5 points of` | `matches` | 引入等价判断 |
+| `higher mean across tasks` | `consistently better` | 改变聚合口径和稳定性 |
+
+遇到这类句子时保留谓词，只处理空前缀、重复连接词和无命题元话语。local 的目标不是让每个句子
+都发生显著变化。
+
+## 冲突仲裁
+
+1. **hedge 与证据**：`locked` 保持 modality；只有 `evidence-calibrated` 且 evidence pack 直接支持时才校准。
+2. **假对立与真实对立**：否定对象由文献、上文或真实误解提出时保留；无人提出的靶子才删。
+3. **避免重复与术语一致**：只变化非术语表达；不要把 `loss`、`objective`、`regularizer` 合并。
+4. **直接与学科惯例**：Methods 中必要被动、长句和名词化可以保留。
+5. **段落任务与形状**：保证一段承担清楚任务，不强制每段使用同一微模板。
+6. **模式权限**：`local` 不重排段落；`reconstructive` 可依据完整稿跨段、跨节重建；只有 `evidence-calibrated` 可改变 claim 强度或 evidence framing。
+
+## 否定的分类处理
+
+不要按 `not` 机械删除。依次问：被否定的对象是否真实存在；删除后 scope、依赖或比较关系是否
+改变；absence 是否为核心属性；该句是否防止因果、安全、数据泄漏或公平性误读。
+
+| 类别 | 例子 | 处理 |
+|---|---|---|
+| 无支撑防御 | “This is not a trivial extension.” | 若只是无载荷防御可删；若承载 novelty/comparison claim，`locked` 保留并交 audit，不能自行补差异 |
+| 虚假深刻感 | “not merely a tool, but a new way of thinking” | 若 `new way` 只是无对象修辞可删；若承载 impact/novelty proposition，`locked` 保留并交 audit |
+| 正面 scope | “We do not claim to solve reasoning in general.” | 仅在原文已有具体 scope 时正面化；否则保留并标记 |
+| 核心 absence | “does not require task-specific labels” | 保留信息，可改为 “is trained without…” |
+| 真实 prior 对比 | “Unlike prior methods, …” | 保留，并核实引用和比较对象 |
+| 安全/因果边界 | “We do not use test examples for checkpoint selection.” | 必须保留，可具体化为 validation-set 规则 |
+
+## 实验细节路由
+
+正文保留解释结论、判断公平性和理解核心方法所需的信息；附录保留复现所需但不改变主结论的
+完整配方。`reconstructive` 可依据原稿已有锚点移动内容；改变 claim 或 evidence framing 仍需
+`evidence-calibrated`。任何路由都服从 materiality，不能下沉改变 headline 的证据。
+
+| 细节 | 默认位置 | 必须进正文的情况 |
+|---|---|---|
+| 精确 seed 值 | 附录 | 极少 |
+| 独立 run 次数、误差棒 | 正文或表注 | 通常必须 |
+| workers、prefetch、logging | 复现说明 | throughput 是 claim |
+| 软件版本 | 复现说明 | 影响 kernel、数值或兼容性 |
+| optimizer、batch size、steps | Methods | 通常必须 |
+| 完整 LR grid/schedule | 附录 | 本身是核心变量 |
+| checkpoint 选择规则 | 正文 | 必须 |
+| hyperparameter grid | 附录 | 正文说明预算和公平性 |
+| 硬件型号与数量 | 正文或附录 | efficiency、cost、scaling claim 时必须正文 |
+| hostname、job ID、绝对路径 | 不进论文 | 永不 |
+| train/val/test split 原则 | 正文 | 必须 |
+| metric 与统计检验 | 正文 | 指标有歧义或为新指标时必须 |
+
+不要把改变定理适用范围的 assumption、主要替代解释的 control 或 M2–M3 结果移入附录。
+
+## 分节指引
+
+以下是 section contract，不是固定句式模板。完整 manuscript 先按
+[manuscript-reconstruction.md](manuscript-reconstruction.md) 建立 thesis、motivation chain、argument
+graph 和 target outline，再执行本节的语言改写。
+
+### Abstract
+
+- 从具体科学矛盾、失败或未满足的能力开始，不先列系统组件。
+- 说明现有判断为什么不足，以及本文核心设计回应了什么 requirement。
+- 给准确 scope 和最能代表 thesis 的结果；不要平均概括所有测试。
+- M3 boundary 紧邻 headline；不自行补数字或把平均改善写成每项改善。
+- 方法只保留 DET-0 原理或关键结构差异，不写完整模块目录。
+
+### Introduction
+
+- 建立完整动机链：具体问题 → 失败后果 → precise obstacle → 现有方法为什么仍不足 →
+  design requirement → 核心选择 → 评价问题。
+- 每个主要设计选择必须回答一个可定位的 requirement，不能先列组件再反向编动机。
+- Related work 按能力和未满足 requirement 组织，核实 limitation 与引用，避免逐篇罗列和 straw man。
+- 贡献列表不能替代 design rationale；“提出系统、做了实验、得到结果”通常不是三项独立贡献。
+
+### Method
+
+- Method overview 按概念依赖和科学角色组织：为什么需要 → 承担什么功能 → 如何实现。
+- Algorithm、training、sampling、measurement 或 execution protocol 子节才按输入、转换、输出或
+  时间顺序写；不要按代码调用图、项目开发历史或 job 提交顺序组织整个 Methods。
+- 每个主要组件先说明它满足哪个 requirement，再写形式和接口。既不影响核心机制、结果解释、
+  公平比较或复现的实现细节进入 SI 或删除。
+- 优先可复现，保留必要被动、公式、术语重复和完整 protocol；删除没有方法学含义的营销评价。
+
+### Results
+
+- 按读者验证 thesis 所需的依赖顺序组织，而不是按实验执行时间线。常见顺序是主结果 → strongest
+  comparator → 主要替代解释/control → mechanism/ablation → boundary，但应服从论文类型。
+- 每个主要结果单元应完成四种功能：为什么需要这个判断、做了什么选择、观察到什么、它改变了
+  什么认识。功能可以分布在多个段落，不能机械套成四句微模板。
+- 失败结果若推动下一轮实验，应写清上一结果留下的问题和下一选择如何响应，形成真实递进，而不是
+  用 `next/furthermore` 记录时间线。
+- 先写观察或 claim，再给 figure/table；保留 comparator、单位、条件、聚合口径和已有 uncertainty。
+- 不添加未经实验支持的机制解释。主科学证据、方法价值证据、control 和工程可靠性测试不等权。
+- 按 materiality 保留负面异质性和 boundary，不因其技术性或不利而藏入附录。
+
+### Discussion
+
+- 第一段回答 thesis 和跨实验共同建立的认识，不复述方法流程、组件清单或 Abstract。
+- 区分直接观察、支持的解释、因果结论和展望四种强度；让解释服从 evidence type。
+- 说明不同 use case、baseline 或 control 共同支持什么、在哪些条件下不同。
+- 把 limitation 绑定到受影响的具体 claim 和适用边界，不写道歉模板，也不做积极包装。
+
+## 与其他 skill 的边界
+
+- 本 skill 处理表达、结构和作者姿态，不替代结果或引用审计。
+- 数字与原始结果不符：交 `paper-claim-audit` / `experiment-audit`。
+- 引用不存在或不支持命题：交 `citation-audit`。
+- scope、novelty 或 headline 超出证据：交 `paper-claim-audit` / `kill-argument`。
