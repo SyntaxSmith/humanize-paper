@@ -2,93 +2,43 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-一个面向 Codex 的学术论文重构与去 AI 味 skill。它的目标不是把句子“润色得更像人”，而是让论文重新呈现研究者真实的科学推理。
+`humanize-paper` 是一个面向 Codex 的中英文学术写作 skill。你可以交给它一段套话很多的文字、一节混入内部实验代号的草稿，也可以交给它一篇被实现细节盖住主线的完整论文。输入不同，它获得的编辑权限也不同。
 
-`humanize-paper` 支持中英文稿件，主要面向机器学习、人工智能和科学方法类论文。它既能重建完整稿件的论证，也能处理通常被称为“AI 写作痕迹”的具体问题。修改过程中，原稿的证据、命题、数字、引用、公式和术语默认受到保护。
+如果输入只是一段或一节，它会留在局部，不会凭局部材料推断全文 thesis。它主要处理重复句架、机械连接词、空洞强调、过度防御、术语漂移和不符合研究社区习惯的表达。中文稿件还有一组单独的 pattern：反复出现的否定—对照句、工整排比、抽象名词堆叠、填充短语和习惯性使用 `——`。
 
-## 为什么需要这个 skill
+如果输入是一篇基本完整的稿件，它还会检查另一类问题：动机是否出现在方案之前，设计选择是否回应了明确需求，control 是否紧邻它要检验的替代解释，结果顺序是否服务于论文主张，而不是照搬实验执行时间。确有问题时，它可以移动或压缩内容；结构本来正确时，它不会为了留下修改痕迹而重排全文。
 
-生硬的学术稿件通常不只是用词问题。删掉 `delve`、`pivotal` 或 `it is worth noting` 并不能解决以下缺陷：
+无论走哪条路径，默认规则都是不改变论文已经知道的事情。事实、否定、modality、scope、比较方向、聚合口径、数字、公式、引用、数据集名、模型名和正式术语都受到保护。`may improve` 不能因为改写而变成 `improves`，`within 0.5 points` 也不能只因为后者更利落就写成 `matches`。
 
-- 先介绍组件，后解释为什么需要这些组件；
-- 按照代码实现或实验执行顺序叙述，而不是按照科学推理组织；
-- 主结果、工程检查和复现细节占据相同篇幅；
-- control 与它要排除的 alternative explanation 相互分离；
-- 真实边界被藏进通用的 limitations 段落；
-- 全文反复使用工整的微型模板，核心 thesis 却仍不清楚。
+## 它会留意的具体问题
 
-面对完整稿件，`humanize-paper` 会先恢复科学论证。只有当动机、thesis、证据层级、章节职责以及命题之间的关系稳定后，才进入句段级改写。
+语言层会检查常见的 AI 写作 pattern，但不会把词表当检测器。一次 `Moreover` 或一个破折号本身不是问题；同一种形状反复出现、没有实际功能，或者与证据不匹配，才值得修改。
 
-## 它会修复什么
+例如：
 
-### 全文级论证问题
+- `delve`、`pivotal`、`it is worth noting`、`plays a crucial role` 等高频套话；
+- 每段都套用同一种“问题—方法—优点—总结”结构；
+- “another key challenge” 式段首和 “taken together” 式自动收尾；
+- 空载的 `not merely ... but ...`、装饰性比喻和宣传性形容词；
+- 没有真实 scope 功能的 “we do not claim” 或 “our goal is merely”；
+- 在直接结果外连续叠加 `seem`、`suggest` 和 `may`；
+- `run_v3_final`、`config_A2`、checkpoint 名称、W&B/Slurm ID、机器名和绝对路径；
+- 把项目开发史或实验队列直接写成论文结构；
+- 只表示歉意，却没有说明哪个 claim 在什么条件下受限的 limitation 模板。
 
-- 动机缺失或前后倒置：先给方案，后补问题。
-- 章节像项目日志、代码调用路径或实验队列。
-- 把并列观察写成因果或递进结论。
-- control、negative result 和适用边界放在无法体现其科学作用的位置。
-- Abstract、Introduction、Methods 和 Results 重复同一份组件清单。
-- 复现配方或实现检查淹没主科学证据。
+内部代号不会被凭空改名。如果现有文件无法说明 `config_A2` 与 `config_A3` 分别代表什么，skill 会把 artifact identity 留给作者确认，不会擅自合并两个实验条件。
 
-### AI 式语言与表达形状
+## 三种输入
 
-- `delve`、`pivotal`、`landscape`、`underscore`、`plays a crucial role`、`it is worth noting` 等套话。
-- 重复的段落微模板、标签式段首、自动生成的 `taken together` 段尾和机械连接词。
-- 空洞对立和伪深刻感，例如 “not merely X, but a fundamentally new way of Y”。
-- 过密的防御性 hedge，例如反复使用 `we do not claim`、`our goal is merely`，或在直接结果外叠加 `seem`、`suggest` 和 `may`。
-- 装饰性比喻、宣传性形容词和缺乏证据的领域级影响宣称。
-- 每段固定出现破折号、分号或三项排比等机械标点形状。
-- 中文稿件中的高频否定—对照句架、对仗排比、抽象名词堆砌、填充短语和滥用 `——`。
+**段落或小节。** 只做局部、语义保持的修改，不从局部材料推断全文结构。
 
-### 泄露到论文中的内部工件
+**完整稿件。** 允许重建论证，但先诊断现状；只有找到具体结构缺陷时才跨段或跨节修改。
 
-- `config_A2`、`run_v3_final`、`Experiment Set Gamma` 等内部实验代号。
-- checkpoint 名称、W&B 或 Slurm ID、机器名、绝对路径、内部版本史和调试残留。
-- 不符合社区习惯的命名，以及掩盖真实操作的临时模块名称。
+**完整稿件加独立证据。** 表格、定理、结果摘要或原始记录可以授权在证据范围内校准 claim。没有这些独立证据时，即使原句显得过分谨慎，claim 强度仍保持锁定。
 
-skill 不会盲目重命名这些工件。如果现有材料不足以确定两个内部代号各自对应的科学条件，它会报告未解决的 artifact identity，而不是猜测。
+## 边界
 
-## 工作方式
-
-```text
-原始稿件
-    ↓
-内容清点与 reverse outline
-    ↓
-工作性 thesis、motivation chain 与 argument graph
-    ↓
-证据层级与 section contracts
-    ↓
-仅执行有明确诊断依据的结构修改
-    ↓
-语言、节奏、术语与内部工件清理
-    ↓
-论证审查与 invariant 检查
-```
-
-整个过程遵循三个原则：
-
-1. **先重建论证，再润色语言。** 论文应服从科学论证的依赖顺序，而不是项目执行历史。
-2. **保护认识论含义。** 更流畅的表达不构成强化 claim、删除限制、把相关改成因果或扩大引用范围的许可。
-3. **只做有依据的最小干预。** 允许结构重建不等于必须重写。若原稿结构健全，skill 会保留结构，只执行必要的局部修改。
-
-## 编辑权限
-
-| 输入 | 结构权限 | Claim 权限 |
-|---|---|---|
-| 一个段落或小节 | 局部改写，不推断全文结构 | 锁定 claim |
-| 完整稿件 | 仅在诊断出具体缺陷时跨段、跨节重构 | 锁定 claim |
-| 完整稿件与独立证据 | 允许重构，并在证据边界内校准 claim | 所有变化不得超过所提供的证据 |
-
-默认的 locked 策略会保留事实、否定、modality、scope、novelty、比较方向、聚合口径、数字、公式、citation key、数据集名、模型名和正式术语。
-
-这会约束一些看似简单的改写：`The model may improve accuracy` 不能变成 `The model improves accuracy`；`within 0.5 points` 不能被静默改成 `matches`；更高的平均值也不能在缺少逐次实验结果时变成 `consistently better`。
-
-## 它不做什么
-
-`humanize-paper` 不是 AI 检测器规避工具。它不输出“AI 概率”，不针对检测器优化文本，不主动插入错误，也不会通过刻意口语化或编造个人经历来“装得像人”。它同样不会虚构证据、机制、引用、baseline、限制或实验条件。
-
-单个词或偶然出现的句型不构成 AI 写作证据。诊断层只把重复、空载或与证据不匹配的模式列为修改候选；科学含义始终高于风格统计。
+这个 skill 不是 AI 检测器，不输出 AI 概率，也不以绕过检测器为目标。它不会故意插入错误，不会编造引用、实验或个人经历，也不会把缺少证据的 claim 写得更有把握。
 
 ## 安装
 
@@ -125,11 +75,11 @@ ln -s ~/.codex/humanize-paper/humanize-paper ~/.codex/skills/humanize-paper
 ## 包含的工具
 
 - [`SKILL.md`](humanize-paper/SKILL.md)：工作流、权限、停止条件与输出契约。
-- [`signal-catalog.md`](humanize-paper/references/signal-catalog.md)：结构、修辞和分布层诊断信号。
-- [`community-lexicon.md`](humanize-paper/references/community-lexicon.md)：社区术语、内部工件清理和中文写作 pattern。
-- [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md)：论证重建与章节路由。
-- [`diagnose.py`](humanize-paper/scripts/diagnose.py)：只定位候选、不输出 AI 分数的标准库诊断脚本。
-- [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py)：检查受保护 span 与语义风险标记的变化。
+- [`signal-catalog.md`](humanize-paper/references/signal-catalog.md)：结构问题和语言问题的实例。
+- [`community-lexicon.md`](humanize-paper/references/community-lexicon.md)：社区术语、内部工件命名和中文写作 pattern。
+- [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md)：完整稿件路径。
+- [`diagnose.py`](humanize-paper/scripts/diagnose.py)：只定位候选、不输出 AI 分数的标准库脚本。
+- [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py)：检查受保护 span 和语义风险标记是否发生变化。
 
 运行测试：
 
@@ -137,7 +87,7 @@ ln -s ~/.codex/humanize-paper/humanize-paper ~/.codex/skills/humanize-paper
 python3 -m unittest discover -s humanize-paper/scripts -p 'test_*.py'
 ```
 
-Invariant checker 是 failure shield，不是语义等价证明。即使脚本未发现问题，仍需人工核对术语、命名实体、citation scope 和 discourse relations。
+Invariant checker 能发现一部分具体错误，但不能证明两段文字语义等价。术语、命名实体、citation scope 和 discourse relations 仍需结合上下文阅读。
 
 ## 许可证
 
