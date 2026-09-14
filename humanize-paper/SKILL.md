@@ -5,29 +5,33 @@ description: >-
   scientific-method papers.
   Use when a draft reads like a structureless technical report: it lacks motivation, lists components before
   explaining why they are needed, follows execution order instead of scientific reasoning, confuses parallel,
-  progressive, causal, contrastive, control, and boundary relations, or gives all results equal weight. For a
-  complete manuscript, first rebuild the scientific argument from the manuscript's existing evidence, then
-  revise prose. Also use for "去 AI 味", "humanize paper", "rebuild the narrative", "improve the logic",
+  progressive, causal, contrastive, control, and boundary relations, or gives all results equal weight.
+  Assess writing and argument quality first; preserve sound prose and structure, and reconstruct only
+  diagnosed structural defects. Assessment alone does not authorize edits. Also use for "去 AI 味",
+  "humanize paper", "rebuild the narrative", "improve the logic",
   "润色成人写的", or diagnosing AI-like academic writing. Not for detector evasion, invented evidence,
   pure translation, non-academic text, or deliberate errors.
 ---
 
 # Humanize Paper
 
-本 skill 的首要任务不是替换 AI 高频词，而是恢复研究者的科学推理路径：为什么提出这个问题，
-现有判断为什么不足，方法必须满足什么要求，作者为什么选择这一设计，各组实验分别支持、排除或
-限制什么。完整稿先重建论证，再处理句法、节奏和社区用词。技术细节只有在服务科学论证或复现时
-才保留，不能依照项目日志、代码调用图或实验执行时间堆砌正文。
+先判断现有写作与科学论证是否成立，再作必要修改。问题、设计选择和证据关系已经清楚时，保留
+原文；只有诊断出具体结构缺陷才重建论证。术语、句法和节奏的调整不能替代科学判断，也不能成为
+制造改动的理由。保留有证据的力度和服务推导、解释或复现的技术细节，不把开发历史当作科学组织。
 
 ## 输入轨道与两个权限维度
 
-先判断输入是否足以构成完整 manuscript。用户明确只要语言校对时服从用户要求，不自动重排。
+先区分评估与编辑。“写得怎么样”“需不需要改”默认只作判断和建议，不构成改写授权；写得好就
+明确说好，不必附替代版本。已有明确编辑任务时按授权执行，不重复请示已确认的修改。
+
+下表用于已获授权的编辑。材料完整度决定可判断的范围，不自动扩大用户要求的范围；只要语言校对
+就不重排。结构范围与 claim 策略相互独立：
 
 | 输入轨道 | 可用材料 | 默认结构范围 | 默认 claim 策略 |
 |---|---|---|---|
 | **excerpt** | 一个或几个段落/小节 | `local` | `locked` |
 | **manuscript** | 基本完整的正文，及其依赖的 caption/appendix | `reconstructive` | `locked` |
-| **evidence-grounded** | 完整稿 + 支撑 claim 校准的表格、定理、结果摘要或原始记录 | `reconstructive` | `evidence-calibrated` |
+| **evidence-grounded** | 局部或完整稿 + 支撑具体修正的表格、定理、结果摘要或原始记录 | 依授权为 `local` 或 `reconstructive` | 明确授权的修正用 `evidence-calibrated`，其余 `locked` |
 
 ### 结构范围
 
@@ -43,14 +47,13 @@ description: >-
 | **locked** | 保留 proposition、事实、否定、modality、scope、novelty、比较方向、聚合口径和证据上限；允许改变 presentation policy 和原稿错误的表面 discourse relation |
 | **evidence-calibrated** | 在独立 evidence pack 的上限内调整 claim 强度、作者姿态或未充分表达的证据关系；每处进入 advocacy ledger |
 
-完整稿本身足以授权 source-grounded 结构重建，不要求作者预先写出 thesis、climax 或最强证据。
-独立 evidence pack 只用于改变 claim，而不是结构重建的前置条件。若两个有充分原稿支持的候选
-thesis 会导向实质不同的科学结论，才询问用户；仅强调程度不同则采用范围更保守、证据覆盖更完整
-的版本继续 zero-shot 重构。
+获准编辑完整稿时，可从原稿推断 thesis、climax 和证据关系，不要求作者重复提供已有信息。
+若两个有充分支持的候选 thesis 会导向不同科学结论，才询问用户；仅强调程度不同则选择证据
+覆盖更完整的版本，不为保守而削弱已有支持的主张。
 
-**reconstructive 是权限，不是重写义务。** 完整稿授权结构重建，但是否执行由诊断决定。结构经
-判定健全的稿子，合法产出是少量路由、一致性和语言级修改，而不是全篇重排（见最小干预原则和
-工作流第 10 步）。不得把"完成了一次全面重写"当作任务完成的证据。
+**reconstructive 是权限，不是重写义务。** 结构健全时跳过重构，原文可保持不变。局部证据校准
+只需相关原文、足以支持修正的证据及明确授权，不要求全文 thesis；也不授权跨节重排、扩展审计
+或修改其他 claim。未经授权的内容继续锁定。
 
 ## 单一优先级
 
@@ -59,7 +62,7 @@ thesis 会导向实质不同的科学结论，才询问用户；仅强调程度�
 | 优先级 | 约束 | 执行规则 |
 |---|---|---|
 | **C0** | 工件边界 | 编辑说明、模板标签、模型自评、工具残留不进入干净稿；草稿占位符仅在作者明确要求时保留 |
-| **C1** | 锁定内容 | 不改变数字、正负号、单位、CI、P 值、公式、代码、citation key、数据集名、模型名和正式专名 |
+| **C1** | 锁定内容 | 不为润色改变数字、正负号、单位、CI、P 值、公式、代码、citation key、数据集名、模型名和正式专名；明确授权的纠错须有证据锚点，不改原始实验记录或凭空补值 |
 | **C2** | 命题与认识强度 | `locked` 下不改变事实、否定、因果/相关、scope、novelty、比较方向、聚合口径及 may/could/suggest 等强度 |
 | **C3** | 引用与证据归属 | 移动内容后，引用、图表、定理和实验仍支持原来的具体命题；不靠移句扩大 citation scope |
 | **C4** | 术语与对象身份 | 一个概念一个 canonical term；不合并不同 artifact、实验、模型、数据或机制 |
@@ -71,12 +74,10 @@ thesis 会导向实质不同的科学结论，才询问用户；仅强调程度�
 
 ### 最小干预原则
 
-改动量不是目标，诊断才是。每一处 move、split、merge、compress 或 route 必须能引用 reverse
-outline 或 argument graph 中一个已诊断的具体缺陷（关系错误、节功能冲突、细节层级错误、
-control 失位等）；没有对应诊断的 span 保持原文。结构 pass 的合法产出包括"确认无结构改动"：
-此时 target outline 等同现状，直接进入细节路由与语言 pass。语言 pass 同样不要求每句都变，
-只处理已定位的候选，不为制造差异而改写。优先级表约束的是"改的时候不许怎样"，本原则约束
-"什么时候不许改"。
+每处修改都要对应一个具体缺陷，而非仅有另一种写法。全文结构操作应能回指 reverse outline
+或 argument graph 的诊断；局部修改记录原句、问题和最小修正理由即可，不必搭建全文分析框架。
+没有缺陷的 span 保持原文。结构健全时 target outline 等同现状，语言 pass 也不要求每句都变。
+证据已有、只是关系不清时补最短的逻辑连接，不再重述整组结果；清楚的原句无需附替代版本。
 
 ### C5 关系准入条件
 
@@ -100,9 +101,9 @@ control 失位等）；没有对应诊断的 span 保持原文。结构 pass 的
 
 ## 三类修改不要混用
 
-1. **语义保持型**：改写表面形式，但保留 proposition、modality、scope 和聚合口径。`local`
-   只做这一类。例如可把 `seem to suggest that X may improve` 压成 `X may improve`，不能改成
-   `X improves`。
+1. **语义保持型**：改写表面形式，但保留 proposition、modality、scope 和聚合口径。这是
+   `local + locked` 的默认操作。例如可把 `seem to suggest that X may improve` 压成
+   `X may improve`，不能改成 `X improves`。
 2. **论证重建型**：命题节点不变，但依据完整稿重判节点之间的位置、功能、篇幅和未承载独立
    claim 的表面关系。包括移除错误的 `therefore` 邻接、把隐含前提前置、让 control 靠近其替代
    解释、把实现验证路由到 Methods/SI。`reconstructive + locked` 可以执行；每处必须有 source
@@ -120,7 +121,7 @@ control 失位等）；没有对应诊断的 span 保持原文。结构 pass 的
 
 把 claim–evidence mismatch 分成三类：
 
-- **真实越界**：claim 超过证据。保留并标记，交内容审计；不要靠降 claim 或修辞隐藏。
+- **真实越界**：claim 超过证据。`locked` 下保留并标记；证据充分且已获纠错授权时，可局部修正并说明依据，不以润色名义静默降 claim。
 - **表达造成的假 gap**：原稿已有 obstacle、control 或结果，但没有建立关系。重构时补齐有锚点的
   动机和关系桥。
 - **证据未充分利用**：直接结果被多重 hedge。`locked` 保留强度；只有
@@ -234,16 +235,21 @@ control 可属于 Results；implementation validation 通常属于 Methods/SI。
 `source span → target role/location → keep|move|split|merge|compress|route` 映射，并维护 citation、
 figure 和 table 归属。每个非 `keep` 操作必须对应第 10 步列出的一条缺陷。
 
-### 12. 先结构重写，再语言改写
+### 12. 执行必要的结构与语言修改
 
-先移动、拆分、合并、压缩，补写原稿已明确支持的动机桥和真实关系，使每个主要 Results 单元完成
+只执行第 10 步确认必要的移动、拆分、合并或压缩；没有结构缺陷则直接处理语言问题。必要时
+补写原稿已明确支持的动机桥和真实关系，使每个主要 Results 单元完成
 “为什么需要这个判断、做了什么选择、观察到什么、改变了什么认识”。这是功能检查，不是强制每段
 使用同一四句模板。target outline 稳定后，再处理句法、连接词、节奏和术语。语言 pass 同样遵循
 最小干预原则，只处理已定位的候选。
 
-### 13. 三重复检
+### 13. 按改动影响范围复检
 
-先做 argument audit：
+局部改动只核对修改处及其直接依赖，不默认启动以下全文审计。结构或 claim 变化时沿受影响的
+引用、图表和论证关系检查；只有影响跨全文传播时才扩大范围。每项检查应能指出会发现什么具体
+错误，以及发现后如何处理，不为小改动建立评分表或反复验证已经确认的判断。
+
+全文重构时做 argument audit：
 
 - thesis 是否有直接主证据；
 - 每个 design choice 是否回应明确 requirement；
@@ -254,22 +260,21 @@ figure 和 table 归属。每个非 `keep` 操作必须对应第 10 步列出的
 - 主结果是否被实现细节淹没；
 - 各 section 是否形成不同的 exit belief。
 
-再做 invariant 检查。对文件输入，改写前后运行：
+文件修改先对照 diff 核对受保护内容；涉及较多公式、数值或 claim 时，可用 invariant checker 辅助：
 
 ```bash
 python3 scripts/verify_invariants.py source.tex revised.tex
 ```
 
-退出码 1 表示锁定 span 不一致；退出码 2 表示否定、modality、因果、scope 或聚合标记发生变化，
-或脚本发出了警告，必须人工逐项核对；退出码 0 只表示脚本未发现这些风险，不表示论证自动正确。
-若脚本发出 `$` 定界符配平或可疑数学 span 警告，先修复对应文件中的杂散 `$` 或错配再重新比较，
-否则 math span 输出不可信。LaTeX 输入还要重新编译，确认 citation、cross-reference、equation 和
-表图引用有效。
+退出码 1 表示锁定 span 不一致；退出码 2 表示语义风险标记变化或脚本警告，均需人工核对。
+已批准的公式表述、否定或引用修正可能触发报警，核对依据后记录为有意变化，不为清零反复运行，
+也不把人工认可称为自动通过。退出码 0 不证明语义等价。若有 `$` 配平或可疑数学 span 警告，
+先修复解析问题再比较。LaTeX 文件修改后编译，确认引用、公式与表图有效。
 
 invariant 检查只验证”不许变的内容幸存”，最后还要对修订稿做输出端复检，确认该改的确实改了：
 
-- 重跑 detect 类检查（句架、标点形状、术语漂移、语域、跨节复述），残留发现写入报告；中文
-  稿件按 community-lexicon 第 5 节核对否定-对照句架、对仗排比、破折号和填充短语的残留频次；
+- 在修改范围内检查原问题是否解决、是否引入术语漂移或新的重复；句架、标点和中文 pattern
+  的频次仅定位候选，不设配额、不要求清零，只报告有具体阅读或论证问题的残留；
 - 一致性核对清单：派生数字（倍数、百分比、差值、占比）可由其原始量复算；图注表注与正文
   数字一致；交叉引用（章节号、图号、表号、方程号）存在且指向正确；移动后的 citation 仍贴在
   原命题上；
@@ -277,19 +282,19 @@ invariant 检查只验证”不许变的内容幸存”，最后还要对修订�
 
 ## Evidence-calibrated 前置材料
 
-只有需要改变 claim、modality、scope 或原稿没有明确表达的证据关系时，才要求：一句话 thesis、
-最强证据、可压缩内容、不能动的内容、目标 venue，以及相关 evidence pack。按照
-[advocacy-voice.md](references/advocacy-voice.md) 记录 evidence floor/ceiling、favorable/adverse、
-M0–M3 和 reader-belief change。结构重建不因这些材料缺失而自动降级为 local。
+局部校准只需明确的原文、问题、证据锚点和用户授权，内部简记修改前后命题及依据；不得借此
+推断全文 thesis 或改写其他主张。全文级校准再结合 thesis、主要正反证据、不能动的内容和 venue
+约束，按 [advocacy-voice.md](references/advocacy-voice.md) 记录。已有材料足够就直接使用，
+不要求作者重新填写；证据不足只停止受影响的修正，不扩展任务。
 
 ## 输出契约
 
-- **rewrite/edit**：干净稿本身不带模式标签、评分、argument graph、ledger 或编辑前言。交付时
-  必须随附简要报告，必报项：结构判定结论（包括"无结构改动"）、干预量统计（结构操作、路由与
-  一致性修复、语言改写各自的数量）、未解决的 claim–evidence mismatch、`uncertain` 项和一致性
-  核对异常。reverse outline、target outline、完整 change log 和诊断细节仍只在用户明确要求时附上。
-- **detect**：按严重度返回 findings；完整稿优先报告动机断裂、关系错误、证据层级和 section 功能，
-  词句信号放后。每条给精确原文、理由和 `change | keep | uncertain`。
+- **rewrite/edit**：干净稿不带模式标签、评分、argument graph、ledger 或编辑前言。局部修改简述
+  改了什么、保留什么及验证结果即可；全文修改再说明结构判断（包括无需重排）和主要改动范围。
+  有未解决的 claim–evidence mismatch、`uncertain` 或核对异常必须报告。操作计数、reverse outline、
+  target outline 和完整 change log 仅在用户要求或确实有助解释改动时提供。
+- **detect/assessment**：先给真实的质量判断；没有具体缺陷就明确建议保留，不凑 findings 或替代稿。
+  有问题时给精确原文、理由和修改建议；全文先报告论证与结构问题，再报告词句问题。评估不自动编辑。
 - 只报告核实过的计数，不输出 AI 概率或 detector 分数。
 - 未解决的 claim–evidence mismatch 必须出现在报告中，不能靠改写抹掉，也不得借"默认只给干净稿"
   省略。

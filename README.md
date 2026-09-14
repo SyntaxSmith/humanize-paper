@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-`humanize-paper` is a Codex skill for revising academic writing in English and Chinese. You can give it a paragraph that sounds canned, a section full of internal experiment names, or a complete manuscript whose argument has become buried under implementation detail. It chooses the scope from the material you provide.
+`humanize-paper` is a Codex skill for assessing and revising academic writing in English and Chinese. You can give it a paragraph, a section, or a complete manuscript. It judges the writing first and preserves sound prose and structure. Asking whether a passage needs revision does not authorize an edit; the material determines what can be assessed, while your request determines what may be changed.
 
 For a paragraph or section, the skill stays local. It looks for repeated sentence frames, stock transitions, empty emphasis, defensive qualifications, terminology drift, and prose that sounds unlike the research community it is written for. It also handles Chinese patterns that are easy to miss with an English checklist: repeated 否定—对照 constructions, balanced lists, filler abstractions, and habitual use of `——`.
 
@@ -30,11 +30,13 @@ Internal names are not replaced by guesswork. If the available files do not esta
 
 ## Three kinds of input
 
-**Excerpt.** A paragraph or section gets a local, meaning-preserving edit. The skill does not infer a manuscript thesis or rearrange distant sections from partial context.
+**Excerpt.** When editing is requested, a paragraph or section defaults to local, meaning-preserving changes. The skill does not infer a manuscript thesis or rearrange distant sections from partial context.
 
-**Manuscript.** A substantially complete paper permits argument reconstruction. The skill first diagnoses the current structure; cross-section edits are made only for a named problem.
+**Manuscript.** A substantially complete paper supports argument reconstruction when that scope is authorized. The skill first diagnoses the current structure; cross-section edits are made only for a named problem.
 
-**Manuscript with evidence.** Tables, theorem statements, result summaries, or raw records can authorize evidence-bounded claim calibration. Without that independent evidence, claim strength remains locked even when the wording appears too cautious.
+**Local or full text with evidence.** Tables, theorem statements, result summaries, or raw records can support explicitly authorized claim corrections. A local correction needs the relevant passage, evidence, and permission, not a full-manuscript thesis or audit. Other claims stay locked.
+
+Necessary clarifications stay close to the claims they qualify; repetitive disclaimers need not be repeated after every result. Proofs and appendices retain details needed for derivation and reproduction. Positive observations outside a theorem's assumptions remain observations, not theorem guarantees. Checks follow the affected text and its direct dependencies rather than automatically reopening the entire manuscript.
 
 ## Boundaries
 

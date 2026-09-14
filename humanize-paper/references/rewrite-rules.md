@@ -52,8 +52,8 @@ claim 证据不足时保留并交 audit，不能借“更自然”静默强化�
 | `within 0.5 points of` | `matches` | 引入等价判断 |
 | `higher mean across tasks` | `consistently better` | 改变聚合口径和稳定性 |
 
-遇到这类句子时保留谓词，只处理空前缀、重复连接词和无命题元话语。local 的目标不是让每个句子
-都发生显著变化。
+`local + locked` 下保留谓词，只处理空前缀、重复连接词和无命题元话语。局部修改不要求每句
+都变；充分的局部证据与明确纠错授权允许 `local + evidence-calibrated`，但只限指定命题。
 
 ## 冲突仲裁
 
@@ -66,8 +66,10 @@ claim 证据不足时保留并交 audit，不能借“更自然”静默强化�
 
 ## 否定的分类处理
 
-不要按 `not` 机械删除。依次问：被否定的对象是否真实存在；删除后 scope、依赖或比较关系是否
-改变；absence 是否为核心属性；该句是否防止因果、安全、数据泄漏或公平性误读。
+不要按 `not` 机械删除。区分限定内容是否必要与其放置方式是否合适：防止真实误读的内容保留；
+独立成段打断论证时，可在授权范围内并入它所限定的主张。定理条件和实验协议中的具体解释不能
+因别处提过边界就删掉；已有解释之后重复“这不证明普遍优越性”的总结才可压缩。删除不得损失
+scope、依赖、比较或核心 absence。是否需要修改由信息增量和阅读作用决定，不按否定句频次决定。
 
 | 类别 | 例子 | 处理 |
 |---|---|---|
@@ -103,9 +105,9 @@ claim 证据不足时保留并交 audit，不能借“更自然”静默强化�
 
 ## 分节指引
 
-以下是 section contract，不是固定句式模板。完整 manuscript 先按
-[manuscript-reconstruction.md](manuscript-reconstruction.md) 建立 thesis、motivation chain、argument
-graph 和 target outline，再执行本节的语言改写。
+以下是 section contract，不是固定句式模板。完整稿先判断结构是否健全；有结构缺陷且获授权时
+再按 [manuscript-reconstruction.md](manuscript-reconstruction.md) 重建。局部编辑只看对应功能和
+直接依赖，不要求全文 thesis、argument graph 或 target outline。
 
 ### Abstract
 
@@ -144,6 +146,15 @@ graph 和 target outline，再执行本节的语言改写。
 - 不添加未经实验支持的机制解释。主科学证据、方法价值证据、control 和工程可靠性测试不等权。
 - 按 materiality 保留负面异质性和 boundary，不因其技术性或不利而藏入附录。
 
+### Proofs / Appendix
+
+- 不以压缩为默认目标。分类讨论、符号核对、局部条件重述和实现细节，只要服务推导或复现就保留。
+- 优先修复逻辑跳步、对象混淆、错误回指和实际不存在的例外，不追求正文式叙事节奏。
+- 正文 proof sketch 可概括路线；附录完整证明不因其细节已被概括就删减。关键定理条件仍须在
+  正文陈述清楚，不能用路由细节的理由隐藏边界。
+- 指标相近不等于预测分布相同；总体单射性不保证跨种子优化稳定。只修正原句实际混淆的层次，
+  不在每段后补同一免责声明。
+
 ### Discussion
 
 - 第一段回答 thesis 和跨实验共同建立的认识，不复述方法流程、组件清单或 Abstract。
@@ -153,7 +164,7 @@ graph 和 target outline，再执行本节的语言改写。
 
 ## 与其他 skill 的边界
 
-- 本 skill 处理表达、结构和作者姿态，不替代结果或引用审计。
-- 数字与原始结果不符：交 `paper-claim-audit` / `experiment-audit`。
-- 引用不存在或不支持命题：交 `citation-audit`。
-- scope、novelty 或 headline 超出证据：交 `paper-claim-audit` / `kill-argument`。
+- 本 skill 不替代结果、证明或引用审计。现有证据足以支持且用户已授权的局部纠错可直接完成，
+  不要求另起审计；无法确认的事实保留并报告，不用润色掩盖。
+- 需要额外调查时可建议 `paper-claim-audit` / `experiment-audit`、`citation-audit` 或
+  `kill-argument`；不因一个局部问题自动扩展任务或启动整套流程。

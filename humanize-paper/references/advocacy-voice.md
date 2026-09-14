@@ -18,18 +18,12 @@ reader belief test：完整阅读证据后，读者可以感到作者做了有�
 
 ## 前置材料
 
-只有拟议操作会提升/降低 claim、改变 modality 或 scope、补充原稿未明确表达的机制，或根据独立
-证据重新 frame favorable/adverse result 时，才进入本策略并确认：
+本策略用于有明确授权的 claim、modality、scope 或证据解释修正。局部修正只需原句、具体问题、
+支撑修正的表格/定理/结果记录及授权，不要求全文 thesis，也不自动获得跨节重排权限。
 
-1. 一句话 thesis；
-2. 最强或最有解释力的证据；
-3. 可压缩内容和不能动的内容；
-4. 目标 venue 与篇幅约束；
-5. 支撑拟议校准或 reframe 的表格、定理、结果摘要或原始记录。
-
-材料不全时停止相关的证据校准，但继续执行 `reconstructive + locked`：可以从完整原稿推断工作性
-thesis，重建动机链，跨节移动已有 claim/evidence，修复原稿的表面 discourse relation，并路由技术
-细节。不要把“不能强化 claim”误解成“不能重建论文结构”。
+全文级校准再结合 thesis、最有解释力的正反证据、不能动的内容和 venue/篇幅约束。已有材料
+足够就直接使用，不让作者重复填写。材料不足时只停止受影响的校准；其他工作按已有授权继续，
+不能因局部纠错受阻而启动全文重构。
 
 ## 三层分离
 
@@ -72,8 +66,9 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 
 把模板化道歉改成具体边界；不要把 M2–M3 包装成“orthogonal”或 future work。
 
-推荐形状：先说明该设置在研究设计中的真实功能，再报告范围内成立的结果，最后明确尚未验证
-的外推。三部分都必须能从 evidence pack 定位。
+先交代影响解释的条件，直接报告成立的结果；未验证的外推只在可能误读处说明，不要求每段以
+免责声明收尾。定理假设之外的正向经验信号仍应保留为相应条件下的观察，不能只剩“无理论保证”，
+也不能升级成定理结论。所有解释必须有证据锚点。
 
 ```text
 模板化：A major limitation is that the experiments use a synthetic environment.
@@ -131,7 +126,8 @@ improves` 则直接反驳 claim，至少为 M3。不要静态地把“per-seed�
 
 ## Advocacy ledger
 
-每一处证据校准、重排、压缩或 relocation 都在内部记录：
+局部证据校准内部简记原句、证据、授权及修改前后命题即可；语义保持的小改动不建完整 ledger。
+全文级校准或改变证据组织的重构可按以下字段记录，不为每次词句压缩重复填写：
 
 ```text
 source span / affected claim / evidence anchor / evidence ceiling / adverse fact /
@@ -155,7 +151,8 @@ required qualifiers / reader-belief before and after / gate: PASS|BLOCK
 
 ## Authorial safety gate
 
-最好让未参与改写的视角只看 evidence pack、原文、ledger 和 diff 执行。逐项确认：
+复检范围随改动影响而定。局部校准检查原句、直接证据与 diff；全文级校准可请独立视角结合
+ledger 检查以下相关项。不因一次局部纠错重跑全稿审计，不为已核实的判断启动重复审核循环：
 
 1. 数字、符号、单位、baseline、不确定性和实验状态是否保持；
 2. scope、否定、因果/相关、比较方向是否保持或有显式证据授权；

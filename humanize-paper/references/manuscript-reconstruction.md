@@ -1,8 +1,8 @@
 # 全文科学论证重建
 
-本文件用于完整 manuscript 的 `reconstructive` 路径。目标不是把原稿换一种说法，而是从原稿已有
-事实、引用、图表和实验中恢复研究者的推理顺序：为什么研究这个问题，现有条件为什么不足，方法
-必须满足什么要求，每项设计为什么存在，各组证据如何共同建立或限制结论。
+本文件用于已获授权的完整 manuscript 编辑；评估任务仅诊断，不改写。先判断现有论证是否健全，
+有具体结构缺陷才按以下方法重建，无缺陷则保留。重建依据原稿已有事实、引用、图表和实验，
+梳理问题、设计要求、方法选择及证据关系，不以换一种说法或增加改动量为目标。
 
 结构重建可以改变 presentation policy，不能突破 evidence set 和 entailment envelope。原稿中的
 连接词、组件顺序和实验时间线不是锁定内容；数字、命题、scope、modality、比较口径、引用归属和
@@ -130,8 +130,8 @@ status: resolved | competing | underdetermined
 - 方法名加 `novel/robust/comprehensive`；
 - 仅说明工具可以运行的 implementation claim。
 
-两个候选若只是强调层级不同，采用证据更保守、覆盖更完整的版本。只有它们会导致不同科学结论、
-不同结果主次或不同 scope 时才询问作者。
+两个候选若只是强调层级不同，采用证据覆盖更完整的版本，不为保守而削弱已有支持的主张。
+只有它们会导致实质不同的科学结论、结果主次或 scope 时才询问作者。
 
 ## 5. Motivation chain：每个设计必须回答一个要求
 
@@ -231,8 +231,12 @@ A improves accuracy. Therefore, A reduces latency.
 | Ablation | 组件在当前配置中的贡献或必要性 | 唯一机制解释 |
 | Control | 排除它明确针对的 alternative | 排除所有可能解释 |
 | Intervention/识别设计 | 设计有效时的因果关系 | 超出干预范围的机制 |
-| 定理/证明 | 假设范围内的形式结论 | 假设外的经验表现 |
+| 定理/证明 | 假设范围内的形式结论 | 未被证明的优化、有限样本恢复或假设外表现 |
 | Negative result/counterexample | 限制 scope，或直接反驳强 claim | 可忽略的“工程细节” |
+
+指标结果、分布性质、总体定理和训练行为是不同命题。例如评分值相同不表示两个参数都达到
+总体最优；一个样本量上的加倍训练预算也不能确定整条最终收敛曲线。假设外的正向观察仍应按
+实际条件报告，不能因无理论保证就删去其科学价值，也不能把它当作定理的外推证明。
 
 ### 7.2 论证层级
 
@@ -310,8 +314,9 @@ details routed elsewhere
 
 ### Supplementary Information
 
-- 放置复现所需但不改变主结论的完整配方、低层异质性和实现覆盖。
-- 主要替代解释的 control、M2–M3 boundary 和反驳 headline 的结果不能只藏在 SI。
+- 放置完整证明、复现配方、低层异质性和实现覆盖；不以压缩为默认目标。
+- 分类讨论、符号核对、局部条件重述服务推导时保留，不因正文已有 proof sketch 就删减。
+- 关键定理条件、主要 control、M2–M3 boundary 和反驳 headline 的结果不能只藏在 SI。
 
 ## 9. 技术细节路由
 
@@ -386,6 +391,9 @@ affected citation / figure / table
 
 ## 11. 结构 pass 与语言 pass 分开
 
+先确认结构缺陷；没有缺陷则 target outline 等同现状，跳过结构 pass。已确认的良好结构不因
+进入语言 pass 而重新讨论。
+
 ### 结构 pass
 
 只处理：
@@ -412,6 +420,9 @@ Target outline 稳定后，才执行：
 语言 pass 不能重新改变已经确认的 argument graph。
 
 ## 12. 全文自检
+
+以下用于全文重构。局部修改只检查受影响的命题及直接依赖，按 `SKILL.md` 的比例原则执行，
+不为一个句子的修正重新填写全文框架。
 
 ### Thesis 与动机
 
