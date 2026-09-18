@@ -62,7 +62,7 @@ claim 证据不足时保留并交 audit，不能借“更自然”静默强化�
 3. **避免重复与术语一致**：只变化非术语表达；不要把 `loss`、`objective`、`regularizer` 合并。
 4. **直接与学科惯例**：Methods 中必要被动、长句和名词化可以保留。
 5. **段落任务与形状**：保证一段承担清楚任务，不强制每段使用同一微模板。
-6. **模式权限**：`local` 不重排段落；`reconstructive` 可依据完整稿跨段、跨节重建；只有 `evidence-calibrated` 可改变 claim 强度或 evidence framing。
+6. **模式权限**：`local` 不重排段落；`reconstructive` 可依据完整稿跨段、跨节重建。呈现型 evidence framing 可按结构授权执行；改变 claim 强度、novelty、scope 或比较含义的解释型 framing 需要 `evidence-calibrated`。
 
 ## 否定的分类处理
 
@@ -83,8 +83,8 @@ scope、依赖、比较或核心 absence。是否需要修改由信息增量和�
 ## 实验细节路由
 
 正文保留解释结论、判断公平性和理解核心方法所需的信息；附录保留复现所需但不改变主结论的
-完整配方。`reconstructive` 可依据原稿已有锚点移动内容；改变 claim 或 evidence framing 仍需
-`evidence-calibrated`。任何路由都服从 materiality，不能下沉改变 headline 的证据。
+完整配方。`reconstructive` 可依据原稿已有锚点移动内容、突出已有比较；改变 claim 或证据解释
+仍需 `evidence-calibrated`。任何路由都服从 materiality，不能下沉改变 headline 的证据。
 
 | 细节 | 默认位置 | 必须进正文的情况 |
 |---|---|---|

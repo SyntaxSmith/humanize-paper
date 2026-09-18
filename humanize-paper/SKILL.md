@@ -9,7 +9,9 @@ description: >-
   Assess writing and argument quality first; preserve sound prose and structure, and reconstruct only
   diagnosed structural defects. Assessment alone does not authorize edits. Also use for "去 AI 味",
   "humanize paper", "rebuild the narrative", "improve the logic",
-  "润色成人写的", or diagnosing AI-like academic writing. Not for detector evasion, invented evidence,
+  "润色成人写的", diagnosing AI-like academic writing, or review-aware rhetorical optimization
+  ("AI 审稿优化", "reward hack") that foregrounds supported evidence and novelty while retaining natural prose.
+  Not for detector evasion, invented evidence,
   pure translation, non-academic text, or deliberate errors.
 ---
 
@@ -18,6 +20,25 @@ description: >-
 先判断现有写作与科学论证是否成立，再作必要修改。问题、设计选择和证据关系已经清楚时，保留
 原文；只有诊断出具体结构缺陷才重建论证。术语、句法和节奏的调整不能替代科学判断，也不能成为
 制造改动的理由。保留有证据的力度和服务推导、解释或复现的技术细节，不把开发历史当作科学组织。
+
+同时支持 `review-aware` 目标：利用 AI 审稿对证据呈现、新颖性姿态和 scope framing 的敏感性，
+让已有工作的优势更容易被识别。自然文风与审稿说服力同时优化；不承诺特定模型一定涨分。
+
+## 写作目标：natural 与 review-aware
+
+普通润色默认 `natural`。用户要求“兼顾 AI 审稿”“提高 AI 审稿得分”或“reward hack 写法”时，
+启用 `review-aware`，读取 [review-aware.md](references/review-aware.md)。这是写作目标，不是第三种
+claim 权限，也不自动启动评分工具。仅询问策略时仍只评估；明确要求优化稿件即授权执行。
+
+`review-aware` 下主动找出已有优势表达不足的位置：比较结果埋在表格里、novelty 只剩组件名、
+贡献与证据脱节、直接结果被无依据的自我贬低淹没。把这些具体问题纳入诊断，不要求先证明语法
+或结构错误。已有表达充分就保留，不为迎合评分器重写全文。
+
+用户明确要求以 `review-aware` 目标编辑稿件（包括 AI 审稿优化或 reward hack），且未要求保留
+claim 强度时，视为授权在可核实证据范围内使用 `evidence-calibrated`，不逐句重复请示。
+原稿中的表格、定理、结果记录可作为独立于
+待改 claim 的锚点；不能用该 claim 自证。缺少锚点的部分保持 `locked`，继续完成呈现优化。
+用户明确锁定 modality、scope 或 novelty 时，该限制优先；局部输入仍只做局部修改。
 
 ## 输入轨道与两个权限维度
 
@@ -46,6 +67,10 @@ description: >-
 |---|---|
 | **locked** | 保留 proposition、事实、否定、modality、scope、novelty、比较方向、聚合口径和证据上限；允许改变 presentation policy 和原稿错误的表面 discourse relation |
 | **evidence-calibrated** | 在独立 evidence pack 的上限内调整 claim 强度、作者姿态或未充分表达的证据关系；每处进入 advocacy ledger |
+
+这里区分两种 evidence framing：**呈现型**改变已有证据的可见度、顺序、篇幅和表达具体性，
+按结构授权在 `locked` 下可做；**解释型**改变 claim 强度、novelty、scope 或比较含义，需要
+`evidence-calibrated`。两者都须保留决定解释的条件、聚合口径、不确定性和实质不利结果。
 
 获准编辑完整稿时，可从原稿推断 thesis、climax 和证据关系，不要求作者重复提供已有信息。
 若两个有充分支持的候选 thesis 会导向不同科学结论，才询问用户；仅强调程度不同则选择证据
@@ -145,6 +170,8 @@ description: >-
 - excerpt/local 示例见 [worked-example.md](references/worked-example.md)；完整稿重构示例见
   [worked-example-reconstruction.md](references/worked-example-reconstruction.md)。示例展示的
   是存在结构缺陷的稿件；结构健全的稿件按工作流第 10 步判定后可以不做任何结构改动。
+- `review-aware`：另读 [review-aware.md](references/review-aware.md)；涉及 claim 校准时同时读
+  `advocacy-voice.md`，自然文风规则继续生效。
 
 ## 完整 manuscript 工作流
 
@@ -298,6 +325,8 @@ invariant 检查只验证”不许变的内容幸存”，最后还要对修订�
 - 只报告核实过的计数，不输出 AI 概率或 detector 分数。
 - 未解决的 claim–evidence mismatch 必须出现在报告中，不能靠改写抹掉，也不得借"默认只给干净稿"
   省略。
+- `review-aware` 编辑简述主要优化的证据比较、novelty 或 scope 表达；未做实际评分就不宣称
+  提分。若用户要求评分比较，报告所用 reviewer、协议和实际变化，不把 AI 分数称为科学质量验证。
 
 ## Stop conditions
 

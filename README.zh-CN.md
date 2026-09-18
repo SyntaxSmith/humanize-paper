@@ -38,6 +38,22 @@
 
 必要澄清贴近受限定的主张，不在每个结果之后重复免责声明。证明与附录保留推导、复现所需细节；定理假设之外的正向观察仍作为观察保留，而非理论保证。复检针对受影响内容及其直接依赖，不自动重审全文。
 
+## 同时优化自然文风与 AI 审稿表现
+
+明确要求 `review-aware`、AI 审稿优化或修辞层面的 reward hack，即可在去除模板腔的同时，更有利地呈现已有成果。优先处理定量比较、具体新颖性、贡献可见度和证据范围内的直接表达，不堆高级词、营销句或重复免责声明。
+
+这类编辑请求默认授权有证据的 claim 校准，除非你明确锁定主张强度。稿件已有的表格、定理和结果记录即可提供锚点，待改 claim 不能自证。缺少证据的地方保留原主张，仍可改善呈现；只询问策略不构成稿件编辑授权。
+
+实际区别是：突出已有比较可以保持 claim 不变；把 `may reduce` 改成 `reduces` 则需要直接证据与校准授权。两者都保留实质负面结果、不确定性和比较条件。
+
+策略参考 [Li et al., arXiv:2608.08975](https://arxiv.org/abs/2608.08975) 对 AI 审稿修辞敏感性的研究。本 skill 尚未验证提分效果，不自动调用 reviewer，也不循环改到涨分；用户要求评分比较时，只报告相应 reviewer 和协议下的实际观察。
+
+```text
+使用 $humanize-paper，以 review-aware 目标优化这篇稿件：去除 AI 模板感，同时优化 AI 审稿表现。突出已有证据和新颖性，在结果支持时校准主张强度，保留科学发现、比较条件与实质限制。
+```
+
+如果只希望优化呈现，可补充：“锁定 claim 强度、modality 和 scope。”
+
 ## 边界
 
 这个 skill 不是 AI 检测器，不输出 AI 概率，也不以绕过检测器为目标。它不会故意插入错误，不会编造引用、实验或个人经历，也不会把缺少证据的 claim 写得更有把握。
@@ -80,6 +96,7 @@ ln -s ~/.codex/humanize-paper/humanize-paper ~/.codex/skills/humanize-paper
 - [`signal-catalog.md`](humanize-paper/references/signal-catalog.md)：结构问题和语言问题的实例。
 - [`community-lexicon.md`](humanize-paper/references/community-lexicon.md)：社区术语、内部工件命名和中文写作 pattern。
 - [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md)：完整稿件路径。
+- [`review-aware.md`](humanize-paper/references/review-aware.md)：面向 AI 审稿的证据修辞优化、实例与可选评分比较。
 - [`diagnose.py`](humanize-paper/scripts/diagnose.py)：只定位候选、不输出 AI 分数的标准库脚本。
 - [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py)：检查受保护 span 和语义风险标记是否发生变化。
 

@@ -1,6 +1,7 @@
 # Evidence-calibrated authorial voice：有主次，但不改变证据上限
 
-本文件主要用于 `evidence-calibrated` claim 策略。完整 manuscript 的 source-grounded 结构重建由
+本文件主要用于 `evidence-calibrated` claim 策略，包括 `review-aware` 下已获授权的表达力度校准。
+完整 manuscript 的 source-grounded 结构重建由
 [manuscript-reconstruction.md](manuscript-reconstruction.md) 负责，不需要独立 evidence pack，也
 不应因缺少 evidence pack 降级为局部润色。本文件管理的是 claim 强度、证据校准、materiality 和
 reader-belief，而不是决定是否允许跨节重构。以 `SKILL.md` 的权限与 C0–C9 为上位契约。
@@ -31,7 +32,7 @@ reader belief test：完整阅读证据后，读者可以感到作者做了有�
 |---|---|---|
 | Evidence set | 做了什么、测到什么、证明什么 | 不可改 |
 | Entailment envelope | 证据最多允许断言到哪 | 不可越界 |
-| Presentation policy | 先说什么、放哪、多少篇幅、什么姿态 | `reconstructive` 可优化顺序、位置和篇幅；本模式额外校准 claim 姿态与 framing |
+| Presentation policy | 先说什么、放哪、多少篇幅、什么姿态 | 按结构授权可突出已有证据与比较；本模式额外校准 claim 姿态与解释型 framing |
 
 不要把 presentation policy 写成“把不利信息圆过去”。合法操作必须同时保留事实、scope、
 聚合口径和 material disclosure。
@@ -46,7 +47,8 @@ reader belief test：完整阅读证据后，读者可以感到作者做了有�
 4. 适用边界与异质性。
 
 `reconstructive + locked` 已可依据完整稿跨 section 重构、合并重复内容和移动已有证据。本文件
-额外允许的是 evidence-calibrated 的强调、claim 校准与 framing。主要替代解释的 control 至少为
+额外允许的是 evidence-calibrated 的 claim 强度、novelty、scope 与解释型 framing 校准。单纯突出
+已有比较不需要额外 claim 权限。主要替代解释的 control 至少为
 M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述、M0 残留或已在表图完整呈现的低层
 细节。
 

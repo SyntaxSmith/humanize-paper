@@ -38,6 +38,22 @@ Internal names are not replaced by guesswork. If the available files do not esta
 
 Necessary clarifications stay close to the claims they qualify; repetitive disclaimers need not be repeated after every result. Proofs and appendices retain details needed for derivation and reproduction. Positive observations outside a theorem's assumptions remain observations, not theorem guarantees. Checks follow the affected text and its direct dependencies rather than automatically reopening the entire manuscript.
 
+## Natural prose and AI-review appeal
+
+Ask for `review-aware` writing, AI-review optimization, or rhetorical “reward hacking” to combine natural prose with more persuasive presentation of supported results. The skill prioritizes clear quantitative comparisons, specific novelty, visible contributions, and confident statements within the demonstrated scope. It avoids ornamental vocabulary, formulaic sales language, and repeated disclaimers.
+
+This request authorizes evidence-backed claim calibration unless you explicitly lock claim strength. Tables, theorems, and result records already in the manuscript can provide the evidence; the claim being edited cannot justify itself. Where evidence is missing, claims stay locked and presentation can still improve. A request about strategy alone does not authorize manuscript edits.
+
+The distinction is practical: foregrounding an existing comparison can preserve a claim; changing `may reduce` to `reduces` requires supporting evidence and calibration permission. Both retain material negative results, uncertainty, and comparison conditions.
+
+The approach is informed by [Li et al., arXiv:2608.08975](https://arxiv.org/abs/2608.08975), which studies rhetorical sensitivity in AI peer review. This skill has not been benchmarked for score gains. It does not automatically call reviewers or keep rewriting until a score rises; a requested score comparison is reported as an observation under the tested reviewer and protocol.
+
+```text
+Use $humanize-paper in review-aware mode: reduce formulaic AI prose and optimize this manuscript for AI review. Foreground supported evidence and novelty, and calibrate claim strength where the supplied results justify it. Preserve scientific findings, comparison conditions, and material limitations.
+```
+
+Add “keep claim strength, modality, and scope locked” if you want presentation-only optimization.
+
 ## Boundaries
 
 This skill is not an AI detector and does not produce an AI probability. It is also not intended to evade a detector. It will not insert mistakes, fabricate citations or experiments, invent personal experience, or make unsupported claims sound more confident.
@@ -80,6 +96,7 @@ Codex can also select the skill automatically for academic-writing requests such
 - [`signal-catalog.md`](humanize-paper/references/signal-catalog.md): examples of structural and language-level problems.
 - [`community-lexicon.md`](humanize-paper/references/community-lexicon.md): community terminology, internal artifact names, and Chinese writing patterns.
 - [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md): the full-manuscript route.
+- [`review-aware.md`](humanize-paper/references/review-aware.md): evidence-grounded rhetorical optimization for AI review, examples, and optional score comparisons.
 - [`diagnose.py`](humanize-paper/scripts/diagnose.py): a standard-library script that locates candidates without assigning an AI score.
 - [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py): a check for protected spans and changes in semantic-risk markers.
 
