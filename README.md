@@ -2,13 +2,23 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-`humanize-paper` is a Codex skill for assessing and revising academic writing in English and Chinese. You can give it a paragraph, a section, or a complete manuscript. It judges the writing first and preserves sound prose and structure. Asking whether a passage needs revision does not authorize an edit; the material determines what can be assessed, while your request determines what may be changed.
+`humanize-paper` assesses and revises English and Chinese academic writing. It works on a paragraph, a section, or a complete manuscript. Asking whether a passage needs revision does not authorize an edit. The material determines what can be assessed; your request determines what may be changed.
 
 For a paragraph or section, the skill stays local. It looks for repeated sentence frames, stock transitions, empty emphasis, defensive qualifications, terminology drift, and prose that sounds unlike the research community it is written for. It also handles Chinese patterns that are easy to miss with an English checklist: repeated 否定—对照 constructions, balanced lists, filler abstractions, and habitual use of `——`.
 
 For a complete manuscript, it can work at a different level. It checks whether the motivation arrives before the solution, whether each design choice answers a stated requirement, whether controls sit next to the explanations they test, and whether results are ordered by their role in the argument rather than by the date they were run. It may move or compress material when those problems are present. If the structure already works, it leaves it alone.
 
 In both cases, the default rule is the same: revision must not change what the paper knows. Facts, negation, modality, scope, comparison direction, aggregation, numbers, formulas, citations, dataset names, model names, and technical terms are locked. For example, `may improve` cannot become `improves`, and `within 0.5 points` cannot become `matches` simply because the latter sounds cleaner.
+
+## How much editing?
+
+The skill starts with the simplest approach that fits the problem. You do not need to pick a mode.
+
+- **Light**: fix a specific issue or leave sound prose alone. Even a complete paper may need only this pass.
+- **Standard**: trace a local argument, clarify a comparison, or bring a result closer to the question it answers.
+- **Deep**: when changes interact across sections, trace the main claim, supporting evidence and limitations before moving material.
+
+These are levels of analysis, not permissions. The default is natural prose with claims locked. You can supply a passage you like or point to a strong section of the draft. The skill can follow its use of questions, first person and deliberate repetition without importing its facts or conclusions.
 
 ## Things it catches
 
@@ -66,7 +76,7 @@ mkdir -p ~/.codex/skills
 ln -s ~/.codex/humanize-paper/humanize-paper ~/.codex/skills/humanize-paper
 ```
 
-If you clone the repository elsewhere, link its `humanize-paper` directory into `~/.codex/skills/`.
+Link the repository's `humanize-paper` directory, not the repository root. The example above is for Codex. For a direct install with another client, link the same directory under its skills folder (Claude Code: `~/.claude/skills/`; Pi: `~/.pi/agent/skills/`; Antigravity CLI: `~/.gemini/config/skills/`). Do not overwrite existing wrappers or register a second copy if a shared path already serves that client.
 
 ## Use
 
@@ -88,12 +98,14 @@ For diagnosis only:
 Use $humanize-paper to diagnose the manuscript. Separate structural problems from language-level patterns, and do not rewrite it yet.
 ```
 
-Codex can also select the skill automatically for academic-writing requests such as “humanize paper,” “rebuild the narrative,” “improve the logic,” “去 AI 味,” or “润色成人写的.”
+With automatic discovery enabled, Codex can also select the skill for academic-writing requests such as “humanize paper,” “rebuild the narrative,” “improve the logic,” or “去 AI 味.” The suggested prompt requests an assessment, not permission to alter claims. Use explicit invocation if your installation is manual-only.
 
 ## Included tools
 
 - [`SKILL.md`](humanize-paper/SKILL.md): workflow, permissions, stop conditions, and output contract.
-- [`signal-catalog.md`](humanize-paper/references/signal-catalog.md): examples of structural and language-level problems.
+- [`human-voice.md`](humanize-paper/references/human-voice.md): how to use the author's own prose as a stylistic reference.
+- [`rewrite-rules.md`](humanize-paper/references/rewrite-rules.md): safe edits, evidence requirements and counterexamples.
+- [`signal-catalog.md`](humanize-paper/references/signal-catalog.md): optional prompts for diagnosing concrete problems.
 - [`community-lexicon.md`](humanize-paper/references/community-lexicon.md): community terminology, internal artifact names, and Chinese writing patterns.
 - [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md): the full-manuscript route.
 - [`figure-text-consistency.md`](humanize-paper/references/figure-text-consistency.md): current panels, legends, Results text, and generated caption sources.
@@ -107,9 +119,9 @@ Run the tests with:
 python3 -m unittest discover -s humanize-paper/scripts -p 'test_*.py'
 ```
 
-The invariant checker catches some concrete mistakes, but it cannot prove that two passages mean the same thing. Terminology, named entities, citation scope, and discourse relations still need to be read in context.
+The checker compares protected spans, not their relationships. Both “A 78%, B 72%” and “A 72%, B 78%” contain the same numbers. Check which value belongs to which group, what each qualifier covers, and what each citation supports. The risk-word patterns are English, so check Chinese negation and uncertainty directly.
 
-[Behavior cases](evals/README.md) exercise preservation of sound prose, claim calibration, figure references, author decisions, and reader prerequisites in fresh sessions. Their rubrics are separate from the inputs; script tests do not establish that these behaviors passed.
+[Behavior cases](evals/README.md) cover these decisions, author voice, figure references, theorem boundaries and a short manuscript. The protocol separates inputs from rubrics and supports a no-skill / previous / revised comparison. Script tests cannot establish writing quality.
 
 ## License
 
