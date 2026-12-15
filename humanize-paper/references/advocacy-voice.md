@@ -58,8 +58,8 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 平铺：Across A, B, C, D, and E, the changes are +3.1, +0.4, 0.0, +2.8,
       and -0.6 points, respectively.
 
-有主次：The largest gains occur on A and D (+3.1 and +2.8 points). Changes on
-        B (+0.4), C (0.0), and E (-0.6) are smaller (Table 3).
+有主次：The largest gains occur on A and D (+3.1 and +2.8 points). The change is
+        +0.4 on B, 0.0 on C, and -0.6 on E.
 ```
 
 不要添加“因为 baseline overfits”之类的解释，除非 evidence pack 有对应分析。
@@ -72,15 +72,10 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 免责声明收尾。定理假设之外的正向经验信号仍应保留为相应条件下的观察，不能只剩“无理论保证”，
 也不能升级成定理结论。所有解释必须有证据锚点。
 
-```text
-模板化：A major limitation is that the experiments use a synthetic environment.
-
-具体化：The synthetic environment permits controlled interventions on reward sparsity.
-        Whether the result transfers to open-ended environments remains untested.
-```
-
-只有实验确实控制了 reward sparsity 时，才可使用第一句。否则保留中性事实：
-`The experiments use a synthetic environment.`
+例如，原句 “A major limitation is that the experiments use a synthetic environment.” 已经指出
+限制及其重要性。没有进一步材料时直接保留。改成 “We used a synthetic environment.” 会丢掉
+作者对局限的判断。只有记录明确说明未做迁移实验时，才可在授权范围内进一步写出具体边界。
+合成环境本身也不证明某个变量得到了控制。
 
 ### 高风险 frame 及前提
 
@@ -130,9 +125,9 @@ improves` 则直接反驳 claim，至少为 M3。不要静态地把“per-seed�
 | 泛化 | 不超过实际任务、分布、规模、模型与定理假设 |
 
 `locked` 保持原 modality。只有 `evidence-calibrated` 可以把 `may improve` 校准为 `improves`，
-且必须同时满足：结果是直接测量；范围和聚合口径明确；证据锚点进入 ledger；invariant checker
-报出的 modality change 已人工通过。不能把 `associated with` 改成 `drives`，也不能把
-`competitive` 改成 `matches`。
+且必须同时满足：结果是直接测量；范围和聚合口径明确；有可定位的证据锚点。
+若运行 invariant checker，人工核实它报告的变化。不能把 `associated with` 改成 `drives`，
+也不能把 `competitive` 改成 `matches`。
 
 ## Advocacy ledger
 

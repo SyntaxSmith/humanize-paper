@@ -38,8 +38,7 @@
 | "We audit each layer's contribution." | "We examine each layer's contribution." |
 
 **Nuance**:`audit` 在少数语境确实是地道词,**看语境决定改不改**:
-- **分析语境**(analyze the model's behavior/representations/errors)→ 用 `audit` 是圈外感,
-  换 analyze / inspect / examine / probe。
+- **分析语境**：如果只是在描述一般分析，用 analyze / inspect 等；确实执行正式审计则保留。
 - **合规/问责语境**:fairness/bias `auditing`、safety `auditing`、dataset/`model auditing`
   → 保留。
 - **系统/软件语境**:`audit log`、`audit trail`、`append-only audit`、`auditable`(记录
@@ -54,7 +53,7 @@ append-only" / "keep operation **auditable**" 三处全部**正确保留**——
 
 ## 1. 通用学术重词 → 社区常用写法
 
-| AI 惯性词 | 社区更常用 | 为什么社区少这样说 |
+| 候选措辞 | 核实语义后再选择 | 注意 |
 |---|---|---|
 | utilize | use | 只增正式感,不增含义 |
 | leverage X | use / build on / exploit X | 把"使用/继承/利用"混在一起;按真实关系选动词 |
@@ -62,9 +61,9 @@ append-only" / "keep operation **auditable**" 三处全部**正确保留**——
 | showcase | show / report / present | 带宣传展示意味 |
 | methodology | method / approach / protocol | ML 里 methodology 指整套方法论,不是一个模型 |
 | a plethora / myriad of | many / several / 精确数量 | 夸饰数量,不给范围 |
-| pivotal / paramount | important / necessary / 具体后果 | "重要"最好由依赖或数字体现 |
-| plays a crucial role in | is required for / improves / controls | role 模糊了具体机制 |
-| facilitates | enables / reduces / allows | 应说明降低了什么限制 |
+| pivotal / paramount | important 或已有的具体后果 | 重要不等于必要，不能写成 necessary |
+| plays a crucial role in | 说明原稿已明确的作用 | 不能从作用重要推断必需、改善或控制机制 |
+| facilitates | 保留或写出已证实的具体作用 | 促成、使之成为可能与降低成本不等义 |
 | underscores / highlights | shows / indicates / 删除 | 常用于替作者评价结果,而非报告结果 |
 | elucidates | explains / identifies / characterizes | 易夸大机制理解程度 |
 | in the realm of | in | 无额外语义 |
@@ -73,20 +72,20 @@ append-only" / "keep operation **auditable**" 三处全部**正确保留**——
 | seamlessly integrates | combines / 写明接口 | "seamless" 是未验证的体验判断 |
 | comprehensive / extensive | evaluation on N datasets and M baselines | 覆盖范围要用数字证明,不用形容词 |
 | novel framework | 具体结构差异 | novel 不是技术描述 |
-| significant improvement(非统计) | statistically significant 或具体数值 | 易混淆统计显著与一般重要 |
+| significant improvement | 先辨明原意；非统计意义不能写成 statistically significant | 只有原分析支持统计显著性且获准表达时才可明示；不明则保留并标记 |
 | demonstrates the effectiveness of | improves X from A to B | "有效"应拆成可检查指标 |
-| **audit**(一般分析语境) | analyze / inspect / examine / probe | 属合规/安全语域,ML 分析不用(见上) |
+| **audit**（一般分析语境） | analyze / inspect / examine | 真正的审计保留，见上文 |
 
-示例 — Before:"We utilize a novel methodology that leverages contextual information to
-facilitate robust prediction." → After:"We use retrieved passages to predict the answer.
-Retrieval improves exact match from 41.2% to 46.8%."
+示例：“We utilize contextual information to predict the answer.” → “We use contextual information
+to predict the answer.” 没有给出信息来源时不能把 contextual information 改成 retrieved passages；
+没有指标时不能补 exact match 数字。
 
 ---
 
 ## 2. 领域固定术语(被换成同义但非惯用说法)
 
-社区有固定词,AI 常写成解释性转述——意思对,但边界模糊、像在给术语做讲解。确认 referent
-唯一后统一到固定词;首次出现保留必要定义。
+下面是核对术语的候选，不是同义词替换表。用作者定义、公式或协议确认对象、粒度和条件相同，
+再考虑社区写法；首次出现保留必要定义。两种解释都成立时保留原词。
 
 ### LLM / NLP
 | 非惯用转述 | 社区固定说法 |
@@ -96,9 +95,9 @@ Retrieval improves exact match from 41.2% to 46.8%."
 | evaluation without examples | zero-shot evaluation |
 | learning with a few examples | few-shot learning |
 | instruction-based fine-tuning | instruction tuning |
-| word units | tokens / subword tokens |
+| word units | 仅分词定义相符时用 tokens；词不一定是子词 |
 | unnormalized output scores | logits |
-| next-word distribution | next-token distribution |
+| next-word distribution | 仅模型按词切分时才等同 next-token distribution |
 | vector representations(笼统) | embeddings / hidden states(二者不同,别混) |
 | saved model state | checkpoint |
 | input capacity / context span | context window / context length |
@@ -115,7 +114,7 @@ Retrieval improves exact match from 41.2% to 46.8%."
 | base feature extractor | backbone |
 | prediction module on top | head / prediction head |
 | rectangular object region | bounding box |
-| overlap ratio | intersection over union (IoU) |
+| overlap ratio | 仅分母为并集且分子为交集时才用 intersection over union (IoU) |
 | pixel-wise class prediction | semantic segmentation |
 | highest-probability class accuracy | top-1 accuracy |
 | region candidate network | region proposal network (RPN) |
@@ -148,13 +147,13 @@ Retrieval improves exact match from 41.2% to 46.8%."
 | parameter shrinkage | weight decay(确为 weight decay 时) |
 | limiting gradient magnitude | gradient clipping |
 | combining gradients across mini-batches | gradient accumulation |
-| half-precision computation | mixed-precision training |
+| half-precision computation | 保留精度描述；仅明确混用多种精度训练时才写 mixed-precision training |
 | stop training based on validation | early stopping |
 | parameter configuration exploration | hyperparameter sweep / grid search |
 | train from random values | train from scratch / random initialization |
 | keep the encoder unchanged | freeze the encoder |
 | optimize the entire network jointly | train end to end |
-| repeat training with different randomness | run N random seeds / N independent runs |
+| repeat training with different randomness | 只有记录确认随机种子、次数或独立性时才分别写出 |
 
 ### 理论
 | 非惯用转述 | 社区固定说法 |
@@ -188,7 +187,7 @@ Retrieval improves exact match from 41.2% to 46.8%."
 | `To address this challenge...` | challenge 已清楚且重复时，直接说明设计 |
 | `Our method leverages...` | 按真实关系选 `uses/builds on/conditions on/retrieves from` |
 | `robust and generalizable` | 视为 claim-bearing；缺证据时标 `uncertain`，不要擅自拆写 |
-| `not only... but also...` | 两端都有证据才保留；否则按真实 claim 重写 |
+| `not only... but also...` | 能简化句架，不能删除任一实质命题；证据不足时按 claim 权限处理 |
 | `Taken together...` | 只在完成一组证据时使用，不要段段综合 |
 | 连续 em dash 或分号 | 只有跨段重复同一修辞形状时才检查；不要设每段配额 |
 | `The problem:` / `The key insight:` | 正文里反复出现时写成完整句子；正式小标题保留 |
@@ -210,12 +209,10 @@ Retrieval improves exact match from 41.2% to 46.8%."
 `Gamma`/`A2`/`v3` 各改了什么——这些名字反映执行历史,不是科学语义。
 
 **处理流程**:
-1. 建 artifact ledger:`raw_id → changed_factors → semantic_role → public_label → 用在哪`。
-2. 按科学语义重命名:`config_A2`(memory=false)→ "w/o memory" / "memory ablation";
-   `run_v3_final` → "the 70B DPO model"(配置确认后);`checkpoint_85000_best` →
-   "the validation-selected checkpoint";`Baseline-3` → 实际方法名或 "dense baseline"。
-3. **跨工件统一**替换:正文、caption、table row、appendix、图 label、repo README 一起改,
-   别只改正文留下 Table 4 里的 `A2/Gamma`。
+1. 核实原始 ID 对应的配置、改变的因素与用途。多个易混对象才需要列映射。
+2. 按已确认的语义命名。例如，配置明确禁用 memory 时可称 “w/o memory”；仅凭
+   `checkpoint_85000_best` 不能推断按验证集选择，`Baseline-3` 也不一定是 dense baseline。
+3. 在已授权范围内统一正文、图注、表格和附录。范围外仍有旧名时提示作者，不擅改仓库或图源。
 4. 需要时在复现说明保留映射:"The `no_memory` config in the released code corresponds to
    the 'w/o memory' ablation in Table 4."
 
@@ -226,9 +223,8 @@ Retrieval improves exact match from 41.2% to 46.8%."
 **不盲目重命名**:若 `config_A2` 与 `config_A3` 的差异无法从记录确定,停止自动替换并标记
 `Unresolved artifact identity`,别猜。错误合并两个 run 比留难看代号严重。
 
-Before:"Experiment Set Gamma confirms that run_v3_final substantially outperforms config_A2."
-After:"In the long-context evaluation, the DPO-trained model outperforms the memory ablation
-by 3.2 exact-match points."
+例：若记录确认 `config_A2` 为无 memory 条件，可把 “We evaluate config_A2.” 写成
+“We evaluate the model without memory.” 不凭此增加评测任务、效果、显著性或消融结论。
 
 ---
 
@@ -260,7 +256,7 @@ by 3.2 exact-match points."
 
 | 候选形状 | 处理条件与方向 |
 |---|---|
-| 破折号"——" | 中文正文里高频使用是模板痕迹；插入说明、补充定义优先用逗号、冒号或括号。数值区间号"–"与图注表注中的用法不在此列 |
+| 破折号“——” | 插入说明反复打断主句时，考虑逗号、括号或分句；有意停顿或定义可保留。不要动数值区间号“–”。 |
 | 冒号引出的排比清单 | 分类或平行设计清楚时保留；若切碎论证或只为凑排比，再改为连贯叙述 |
 
 ### 填充短语与抽象名词堆砌
@@ -268,18 +264,18 @@ by 3.2 exact-match points."
 | AI 式 | 社区式 |
 |---|---|
 | 对……提出了较高／更高要求 | 写明要求的具体内容 |
-| 具有重要的理论意义与应用价值 | 删除，或写明具体后果 |
-| 发挥着重要作用／扮演着关键角色 | 写明具体机制或依赖关系 |
+| 具有重要的理论意义与应用价值 | 确认为空话才能删；承载影响主张时保留或在授权下校准 |
+| 发挥着重要作用／扮演着关键角色 | 原文有具体作用时写明，不推断机制或必要性 |
 | 进行……的研究／开展……的工作 | 直接写做了什么 |
 | ……等问题／……等挑战（无指代） | 点名问题 |
 | 值得注意的是／综上所述／总而言之 | 删除空前缀 |
-| 在一定程度上 | 删除，或写明具体程度 |
+| 在一定程度上 | 先判断是否限定效应大小或范围，不因为含糊就删 |
 | "的"字长链 | 修饰关系不清或阅读负担明显时拆句，不按层数机械处理 |
 
 ---
 
 ## 与优先级的关系
 
-社区词汇/命名的修改属于 C7(清晰与自然),但**受 C1–C4 压制**:替换任何术语前确认它不是
+社区词汇/命名的修改属于 C8(清晰与自然),但**受 C1–C4 压制**:替换任何术语前确认它不是
 数字、引用原词、锁定的 claim 术语或作者定义的新概念。领域固定术语的统一同时服务 C4(术语
 身份)——一个概念一个 canonical term。不确定 referent → 标记 uncertain,不猜。

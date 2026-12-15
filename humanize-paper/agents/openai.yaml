@@ -1,4 +1,4 @@
 interface:
-  display_name: "Humanize Paper · Review-aware Writing"
-  short_description: "Natural academic prose with evidence-backed review appeal"
-  default_prompt: "Use $humanize-paper to revise this manuscript for natural prose and AI-review appeal, foreground supported evidence and novelty, and calibrate claims only where verifiable evidence supports the change while preserving scientific findings and material limitations."
+  display_name: "Humanize Paper"
+  short_description: "Assess and polish papers while preserving claims and voice"
+  default_prompt: "Use $humanize-paper to assess this academic text and identify any changes worth making. Preserve the author's voice and scientific claims. Edit only if I ask for a revision."

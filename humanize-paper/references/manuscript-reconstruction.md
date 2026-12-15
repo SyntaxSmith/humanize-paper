@@ -1,8 +1,9 @@
 # 全文科学论证重建
 
-本文件用于已获授权的完整 manuscript 编辑；评估任务仅诊断，不改写。先判断现有论证是否健全，
-有具体结构缺陷才按以下方法重建，无缺陷则保留。重建依据原稿已有事实、引用、图表和实验，
-梳理问题、设计要求、方法选择及证据关系，不以换一种说法或增加改动量为目标。
+这是 Deep 路径的工具箱，不是每篇稿件都要完成的表单。按问题选择：
+- 研究问题有争议，先看第 4 节；动机或实验关系断裂，看第 5–6 节。
+- 主结果被淹没或细节放错位置，看第 7–9 节；跨节移动多、遗漏风险高时，再用第 2–3、10 节追踪来源。
+- 重构后按第 12 节复检受影响的关系。评估任务只诊断，结构健全时保留，不为建立提纲而改稿。
 
 结构重建可以改变 presentation policy，不能突破 evidence set 和 entailment envelope。原稿中的
 连接词、组件顺序和实验时间线不是锁定内容；数字、命题、scope、modality、比较口径、引用归属和
@@ -28,7 +29,7 @@
 
 ## 2. Content inventory：先盘点，不润色
 
-为每个 paragraph、figure/table claim 和关键 sentence 分配 source span ID，记录：
+跨节拆并可能丢失条件或引用时，为相关段落、图表和关键句保留可回查的位置。按需选取以下字段：
 
 ```text
 span ID / section / proposition / modality / scope / aggregation
@@ -37,7 +38,7 @@ comparison / alternative explanation / control / negative result / boundary
 detail type / repeated elsewhere / unresolved referent
 ```
 
-把内容至少分成以下节点类型：
+按实际论证选择节点类型，无需凑齐：
 
 | 节点 | 作用 |
 |---|---|
@@ -53,16 +54,15 @@ detail type / repeated elsewhere / unresolved referent
 | **BND** | 边界、失败模式、反例、未验证范围 |
 | **TH** | 候选 thesis 或 section-level claim |
 
-使用唯一命名空间：原稿位置写成 `SRC-*`，argument node 使用上表前缀，细节层级使用 `DET-*`；
-materiality 继续使用既有的 `M0–M3`。不要让 `R1` 同时表示 Results span 和 requirement，也不要让
-`D2` 同时表示 design node 和复现细节。
+需要编号时可用 `SRC-*` 表示原稿位置，上表前缀表示论证节点，`DET-*` 表示细节层级。
+证据重要性分级 M0–M3 见 [advocacy-voice.md](advocacy-voice.md)。
 
 “我们运行了五个模型”“模块包含三个子层”不是自动的 TH；它们通常是 METHOD、协议或实现细节。
 只有当其本身构成可区分的科学结论时，才升级为 claim。
 
 ## 3. Reverse outline 只描述现状
 
-为每段写一句当前功能，例如：
+难以判断段落顺序时，用一句话概括相关段落的当前功能，例如：
 
 ```text
 P12：列出三个模块，但没有说明对应障碍。
@@ -110,7 +110,7 @@ Reverse outline 不是 target outline。不要只把它压缩或换词。
 - Discussion 对跨实验共同结论的解释；
 - 哪项结果解释了大多数 design choice 为什么存在。
 
-每个候选记录：
+有竞争性候选时，重点比较：
 
 ```text
 candidate thesis
@@ -194,7 +194,7 @@ status: resolved | competing | underdetermined
 
 ## 6. Argument graph：先判断关系，再写过渡
 
-每条边记录：
+对于有争议或因移动而变化的关系，核对：
 
 ```text
 source node / target node / relation / anchor spans
@@ -239,8 +239,8 @@ A improves accuracy. Therefore, A reduces latency.
 | 直接观察 | 指定条件下的结果 | 机制、因果或广泛泛化 |
 | 明确比较 | 指定 comparator、条件和 aggregation 下的差异 | 未测试任务上的 superiority |
 | 重复/稳健性 | 已测试 seeds、数据或条件内的稳定性 | 任意分布外泛化 |
-| Ablation | 组件在当前配置中的贡献或必要性 | 唯一机制解释 |
-| Control | 排除它明确针对的 alternative | 排除所有可能解释 |
+| Ablation | 移除组件后在该配置中观察到的变化 | 普遍必要性或唯一机制解释 |
+| Control | 在设计与结果允许时，削弱或排除特定替代解释 | 排除所有可能解释 |
 | Intervention/识别设计 | 设计有效时的因果关系 | 超出干预范围的机制 |
 | 定理/证明 | 假设范围内的形式结论 | 未被证明的优化、有限样本恢复或假设外表现 |
 | Negative result/counterexample | 限制 scope，或直接反驳强 claim | 可忽略的“工程细节” |
@@ -265,7 +265,7 @@ A improves accuracy. Therefore, A reduces latency.
 
 ## 8. Section contracts：每节改变读者的哪种认识
 
-先为每节内部填写：
+章节分工不清时，针对受影响的节考虑：
 
 ```text
 reader question
@@ -372,7 +372,7 @@ Target outline 应由 reader-belief dependency 导出，而不是把 reverse out
 6. 解释结果的机制或消融；
 7. 限制适用范围的 boundary。
 
-建立 source-to-target map：
+涉及多处拆并时，可用以下映射防止遗漏条件和引用：
 
 ```text
 source span
