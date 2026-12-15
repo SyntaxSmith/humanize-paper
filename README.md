@@ -96,6 +96,7 @@ Codex can also select the skill automatically for academic-writing requests such
 - [`signal-catalog.md`](humanize-paper/references/signal-catalog.md): examples of structural and language-level problems.
 - [`community-lexicon.md`](humanize-paper/references/community-lexicon.md): community terminology, internal artifact names, and Chinese writing patterns.
 - [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md): the full-manuscript route.
+- [`figure-text-consistency.md`](humanize-paper/references/figure-text-consistency.md): current panels, legends, Results text, and generated caption sources.
 - [`review-aware.md`](humanize-paper/references/review-aware.md): evidence-grounded rhetorical optimization for AI review, examples, and optional score comparisons.
 - [`diagnose.py`](humanize-paper/scripts/diagnose.py): a standard-library script that locates candidates without assigning an AI score.
 - [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py): a check for protected spans and changes in semantic-risk markers.
@@ -107,6 +108,8 @@ python3 -m unittest discover -s humanize-paper/scripts -p 'test_*.py'
 ```
 
 The invariant checker catches some concrete mistakes, but it cannot prove that two passages mean the same thing. Terminology, named entities, citation scope, and discourse relations still need to be read in context.
+
+[Behavior cases](evals/README.md) exercise preservation of sound prose, claim calibration, figure references, author decisions, and reader prerequisites in fresh sessions. Their rubrics are separate from the inputs; script tests do not establish that these behaviors passed.
 
 ## License
 

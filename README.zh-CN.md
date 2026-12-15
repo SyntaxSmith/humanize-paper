@@ -96,6 +96,7 @@ ln -s ~/.codex/humanize-paper/humanize-paper ~/.codex/skills/humanize-paper
 - [`signal-catalog.md`](humanize-paper/references/signal-catalog.md)：结构问题和语言问题的实例。
 - [`community-lexicon.md`](humanize-paper/references/community-lexicon.md)：社区术语、内部工件命名和中文写作 pattern。
 - [`manuscript-reconstruction.md`](humanize-paper/references/manuscript-reconstruction.md)：完整稿件路径。
+- [`figure-text-consistency.md`](humanize-paper/references/figure-text-consistency.md)：当前 panel、图注、Results 及自动生成图注的源文件核对。
 - [`review-aware.md`](humanize-paper/references/review-aware.md)：面向 AI 审稿的证据修辞优化、实例与可选评分比较。
 - [`diagnose.py`](humanize-paper/scripts/diagnose.py)：只定位候选、不输出 AI 分数的标准库脚本。
 - [`verify_invariants.py`](humanize-paper/scripts/verify_invariants.py)：检查受保护 span 和语义风险标记是否发生变化。
@@ -107,6 +108,8 @@ python3 -m unittest discover -s humanize-paper/scripts -p 'test_*.py'
 ```
 
 Invariant checker 能发现一部分具体错误，但不能证明两段文字语义等价。术语、命名实体、citation scope 和 discourse relations 仍需结合上下文阅读。
+
+[行为案例](evals/README.md) 用独立会话检查保留好段落、claim 校准、图文对应、作者决定和读者前提。评分依据与输入分开；脚本测试通过不代表这些行为已经通过。
 
 ## 许可证
 

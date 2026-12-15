@@ -91,7 +91,7 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 | `bridges A to B` | 有显式定理、映射或实验链连接 A 与 B |
 | `orthogonal to the main claim` | 改变该维度不会改变 claim 的真假或适用范围 |
 | `competitive` | 有明确 comparator 和预先说明或社区认可的容差 |
-| `matches` | 有等价标准、置信区间或实质差异阈值 |
+| `matches` | 有明确且有依据的等价或实际可忽略差异标准，比较结果在对应条件下支持该标准；仅有 CI 或差异不显著不够 |
 | `complementary` | 方法确实可与 comparator 共用，而非仅性能较差 |
 | `future work` | 缺失证据不是 headline claim 成立的必要条件 |
 
@@ -113,11 +113,19 @@ improves` 则直接反驳 claim，至少为 M3。不要静态地把“per-seed�
 
 ## Evidence ceiling 与 modality
 
+先判断证据是否支持该种命题，再选择动词强度。结果变化不自动支持机制解释；没有针对机制的
+证据时，把 `establishes the mechanism` 改成 `suggests the mechanism` 仍可能越界。已有授权时
+改为实际获得支持的观察；`locked` 下保留并报告问题，不能用弱动词掩盖缺口。
+
+等价也不能靠措辞获得：若差值的 CI 为 −5 到 +5 个百分点，而有依据的等价界限为 ±1 个百分点，
+该结果不能支持 `matches`。统计等价需由相应分析支持；实际相当需明确适用标准和不确定性。
+不得看完结果后临时发明容差；区间包含零或检验不显著，都不单独证明等价。
+
 | claim 类型 | 最高表述 |
 |---|---|
 | 直接观测 | `achieves/improves/reduces`；必须保留范围与聚合口径 |
 | 统计比较 | `outperforms/exceeds` 需 comparator 与合适 uncertainty；否则写 `higher mean` |
-| 观察性机制 | `supports/is consistent with` |
+| 观察性解释 | 证据确实针对该解释时可用 `supports/is consistent with`；仅有性能变化不能据此补机制 |
 | 因果 | 只有受控干预、识别设计或证明才写 `causes/leads to` |
 | 泛化 | 不超过实际任务、分布、规模、模型与定理假设 |
 

@@ -1,0 +1,1 @@
+Fig. 4. (a) Accuracy for Baseline and Adapter. (b) Latency for the same models. Points show means over five independent training runs; error bars show 95% confidence intervals.

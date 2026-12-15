@@ -73,6 +73,8 @@ claim 强度时，视为授权在可核实证据范围内使用 `evidence-calibr
 `evidence-calibrated`。两者都须保留决定解释的条件、聚合口径、不确定性和实质不利结果。
 
 获准编辑完整稿时，可从原稿推断 thesis、climax 和证据关系，不要求作者重复提供已有信息。
+先沿用作者已确认且仍有效的研究问题、取舍和提纲；只有未定部分才从稿件推断。旧提纲不能覆盖
+后来的明确决定，作者决定也不能替代科学证据。具体冲突按 `manuscript-reconstruction.md` 处理。
 若两个有充分支持的候选 thesis 会导向不同科学结论，才询问用户；仅强调程度不同则选择证据
 覆盖更完整的版本，不为保守而削弱已有支持的主张。
 
@@ -172,6 +174,8 @@ claim 强度时，视为授权在可核实证据范围内使用 `evidence-calibr
   是存在结构缺陷的稿件；结构健全的稿件按工作流第 10 步判定后可以不做任何结构改动。
 - `review-aware`：另读 [review-aware.md](references/review-aware.md)；涉及 claim 校准时同时读
   `advocacy-voice.md`，自然文风规则继续生效。
+- 涉及图、图注、表注或正文的 panel 描述时，读
+  [figure-text-consistency.md](references/figure-text-consistency.md)，按受影响范围核对当前图像及生成源。
 
 ## 完整 manuscript 工作流
 
@@ -194,7 +198,9 @@ reverse outline 描述现状，不是目标结构。
 
 ### 4. 推断工作性 thesis
 
-从 Title、Abstract、Introduction gap、证据最集中的 Results 和 Discussion 交叉生成候选 thesis。
+先核对作者已确认的研究问题、取舍和当前有效提纲；沿用仍有效的决定，不恢复已否决的结构。
+仅对未定的 thesis，从 Title、Abstract、Introduction gap、证据最集中的 Results 和 Discussion
+交叉生成候选。
 优先选择能解释主要设计选择、覆盖主证据并保持原稿 scope 的版本。方法名、组件数和“做了大量
 实验”不能单独构成 thesis。
 
@@ -236,7 +242,8 @@ rules out、contrasts、depends on、qualifies 和 bounds。每条边记录 sour
 ### 8. 定义 section contracts
 
 每节内部记录：`reader question / entry knowledge / required nodes / exit belief / allowed details / routed details`。
-章节默认功能见 `manuscript-reconstruction.md`，但不能套成固定句式。
+按用户说明、目标 venue 和稿件定位判断目标读者，检查首次需要的定义、指代和解释桥；不要默认
+所有稿件都面向跨学科读者。章节默认功能见 `manuscript-reconstruction.md`，不能套成固定句式。
 
 ### 9. 路由技术细节
 
@@ -305,6 +312,8 @@ invariant 检查只验证”不许变的内容幸存”，最后还要对修订�
 - 一致性核对清单：派生数字（倍数、百分比、差值、占比）可由其原始量复算；图注表注与正文
   数字一致；交叉引用（章节号、图号、表号、方程号）存在且指向正确；移动后的 citation 仍贴在
   原命题上；
+- 改动涉及图像内容或 panel 描述时，核对当前图像中的实验对应、位置、单位和误差棒定义；
+  编译成功不证明这些一致。未能查看图像时，报告图像相关核对未完成，继续独立的文字修改；
 - 无法在 `locked` 下解决的异常列为 `uncertain` 交作者，不得靠改写掩盖。
 
 ## Evidence-calibrated 前置材料
