@@ -186,7 +186,7 @@ KNOWN-1 dynamic plans produce commands constrained by documented hardware ranges
           └─tested_by→ EV-3 rejects 500/500 constructed out-of-range commands
 ```
 
-关键 edge 记录示例（为节省篇幅非穷尽；实际执行时 graph 中每条边都必须填写同样字段）：
+关键关系的追踪示例（只展开有争议或易随移动丢失的关系，不要求逐边填表）：
 
 | Source → target | Relation | Anchor spans | Maximum strength | Status |
 |---|---|---|---|---|
@@ -291,14 +291,15 @@ Discussion
 > sample to redirect later measurements. An adaptive plan also generates new commands that must remain within
 > the microscope's documented stage, focus, and illumination ranges. FocusLoop therefore separates two
 > requirements: the acquisition plan must adapt to incoming images, while changes to that plan must remain
-> within the command limits. The planner updates the selected fields after the first 5 min of imaging; the
-> validator and scheduler constrain and execute the resulting commands.
+> within the command limits. The planner updates the selected fields every 5 min. The validator checks the
+> resulting commands against the documented ranges before the scheduler sends them to the microscope.
 
 为什么允许：
 
 - 保留固定扫描“可能浪费预算”的 modality；5 min 更新和命令边界都来自原稿；
 - 将 obstacle 前置并把三个组件改写为两个 design requirements；
-- 没有增加新机制或强化结果。
+- 四项实验的概览仍在评价段，未在引言提前列清单。涉及 broad potential、robust 或
+  “改变了 autonomous microscopy”的实质主张，仍须在 `locked` 下保留并报告证据缺口。
 
 ### Before：错误并列
 
@@ -307,27 +308,28 @@ Discussion
 
 ### After：按证据功能组织
 
-> Under the same 20 min acquisition budget, FocusLoop increased rare-cell coverage from 61% to 87%. Disabling
-> the planner while retaining the scheduler and validator reduced coverage to 66%, indicating that the gain was
-> not reproduced by the shared execution stack alone. In the photobleaching-sensitive sample, adaptive
-> acquisition reduced illumination time by 38% while retaining 92% of the reference event count.
+> With the same microscope and a 20 min acquisition budget, mean rare-cell coverage was 61% for raster
+> scanning and 87% for FocusLoop. With the planner disabled but the scheduler and validator retained,
+> coverage was 66%: the shared execution stack alone did not reproduce the full gain. In the
+> photobleaching-sensitive sample, adaptive acquisition reduced illumination time by 38% while retaining
+> 92% of the reference event count.
 
 为什么允许：
 
 - 先报告 headline evidence；
 - Planner-disabled comparison 紧邻它针对的 alternative；
 - 两个 use case 保持并列，不写前者导致后者；
-- `not reproduced by the shared execution stack alone` 不超过当前 control 设计；
+- `did not reproduce the full gain` 保留 66% 与 61% 的区别，不暗示去掉 planner 后毫无增益；
 - Validator 的 500 条测试不再占据科学 Results 开头。
 
 ### Before：失败被写成 future work
 
-> The method also achieved 0.63 recall on the high-motion sample, and future work will improve generalization.
+> The method also achieved 0.63 recall on the high-motion sample, a setting we leave for future work.
 
 ### After：明确边界
 
 > Event recall fell from 0.84 to 0.63 in the high-motion sample. The present evaluation therefore does not
-> establish that the same acquisition policy transfers to high-motion specimens.
+> establish that the same acquisition policy transfers to high-motion specimens. We leave this setting for future work.
 
 为什么允许：
 

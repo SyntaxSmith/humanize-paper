@@ -1,8 +1,9 @@
 # 全文科学论证重建
 
-本文件用于完整 manuscript 的 `reconstructive` 路径。目标不是把原稿换一种说法，而是从原稿已有
-事实、引用、图表和实验中恢复研究者的推理顺序：为什么研究这个问题，现有条件为什么不足，方法
-必须满足什么要求，每项设计为什么存在，各组证据如何共同建立或限制结论。
+这是 Deep 路径的工具箱，不是每篇稿件都要完成的表单。按问题选择：
+- 研究问题有争议，先看第 4 节；动机或实验关系断裂，看第 5–6 节。
+- 主结果被淹没或细节放错位置，看第 7–9 节；跨节移动多、遗漏风险高时，再用第 2–3、10 节追踪来源。
+- 重构后按第 12 节复检受影响的关系。评估任务只诊断，结构健全时保留，不为建立提纲而改稿。
 
 结构重建可以改变 presentation policy，不能突破 evidence set 和 entailment envelope。原稿中的
 连接词、组件顺序和实验时间线不是锁定内容；数字、命题、scope、modality、比较口径、引用归属和
@@ -28,7 +29,7 @@
 
 ## 2. Content inventory：先盘点，不润色
 
-为每个 paragraph、figure/table claim 和关键 sentence 分配 source span ID，记录：
+跨节拆并可能丢失条件或引用时，为相关段落、图表和关键句保留可回查的位置。按需选取以下字段：
 
 ```text
 span ID / section / proposition / modality / scope / aggregation
@@ -37,7 +38,7 @@ comparison / alternative explanation / control / negative result / boundary
 detail type / repeated elsewhere / unresolved referent
 ```
 
-把内容至少分成以下节点类型：
+按实际论证选择节点类型，无需凑齐：
 
 | 节点 | 作用 |
 |---|---|
@@ -53,16 +54,15 @@ detail type / repeated elsewhere / unresolved referent
 | **BND** | 边界、失败模式、反例、未验证范围 |
 | **TH** | 候选 thesis 或 section-level claim |
 
-使用唯一命名空间：原稿位置写成 `SRC-*`，argument node 使用上表前缀，细节层级使用 `DET-*`；
-materiality 继续使用既有的 `M0–M3`。不要让 `R1` 同时表示 Results span 和 requirement，也不要让
-`D2` 同时表示 design node 和复现细节。
+需要编号时可用 `SRC-*` 表示原稿位置，上表前缀表示论证节点，`DET-*` 表示细节层级。
+证据重要性分级 M0–M3 见 [advocacy-voice.md](advocacy-voice.md)。
 
 “我们运行了五个模型”“模块包含三个子层”不是自动的 TH；它们通常是 METHOD、协议或实现细节。
 只有当其本身构成可区分的科学结论时，才升级为 claim。
 
 ## 3. Reverse outline 只描述现状
 
-为每段写一句当前功能，例如：
+难以判断段落顺序时，用一句话概括相关段落的当前功能，例如：
 
 ```text
 P12：列出三个模块，但没有说明对应障碍。
@@ -88,9 +88,20 @@ Reverse outline 不是 target outline。不要只把它压缩或换词。
 
 ## 4. Zero-shot thesis inference
 
+### 4.0 先沿用已确认的决定
+
+先读已有的作者决定、当前有效提纲或交接记录，再判断哪些内容仍需推断。优先级为：作者最新
+明确要求和已确认取舍 → 与之相容的当前提纲 → 从稿件推断。不要因旧 synopsis 中仍有一张表，
+就恢复作者后来决定合并进图的表；也不要因次要结果更亮眼，就把已经确定的问题换成邻近问题。
+
+只沿用与本次修改相关的记录，不强制建立新文件。跨会话重构产生新的明确取舍时，可在现有
+提纲或交接记录中简记决定及被替代内容；不要把模型自己的偏好记成作者批准。若当前证据反驳
+已确认的 thesis，或多个有效记录冲突，指出具体冲突，按已有纠错授权处理；没有授权则只暂停
+依赖该决定的改动。作者决定不使缺少证据的主张成立。
+
 ### 4.1 生成候选
 
-从以下位置交叉提取 1–3 个候选：
+对尚未确定的 thesis，从以下位置交叉提取 1–3 个候选：
 
 - Title 的对象与 claimed change；
 - Abstract 的问题、方法差异和代表性结果；
@@ -99,7 +110,7 @@ Reverse outline 不是 target outline。不要只把它压缩或换词。
 - Discussion 对跨实验共同结论的解释；
 - 哪项结果解释了大多数 design choice 为什么存在。
 
-每个候选记录：
+有竞争性候选时，重点比较：
 
 ```text
 candidate thesis
@@ -130,8 +141,8 @@ status: resolved | competing | underdetermined
 - 方法名加 `novel/robust/comprehensive`；
 - 仅说明工具可以运行的 implementation claim。
 
-两个候选若只是强调层级不同，采用证据更保守、覆盖更完整的版本。只有它们会导致不同科学结论、
-不同结果主次或不同 scope 时才询问作者。
+两个候选若只是强调层级不同，采用证据覆盖更完整的版本，不为保守而削弱已有支持的主张。
+只有它们会导致实质不同的科学结论、结果主次或 scope 时才询问作者。
 
 ## 5. Motivation chain：每个设计必须回答一个要求
 
@@ -183,7 +194,7 @@ status: resolved | competing | underdetermined
 
 ## 6. Argument graph：先判断关系，再写过渡
 
-每条边记录：
+对于有争议或因移动而变化的关系，核对：
 
 ```text
 source node / target node / relation / anchor spans
@@ -228,11 +239,15 @@ A improves accuracy. Therefore, A reduces latency.
 | 直接观察 | 指定条件下的结果 | 机制、因果或广泛泛化 |
 | 明确比较 | 指定 comparator、条件和 aggregation 下的差异 | 未测试任务上的 superiority |
 | 重复/稳健性 | 已测试 seeds、数据或条件内的稳定性 | 任意分布外泛化 |
-| Ablation | 组件在当前配置中的贡献或必要性 | 唯一机制解释 |
-| Control | 排除它明确针对的 alternative | 排除所有可能解释 |
+| Ablation | 移除组件后在该配置中观察到的变化 | 普遍必要性或唯一机制解释 |
+| Control | 在设计与结果允许时，削弱或排除特定替代解释 | 排除所有可能解释 |
 | Intervention/识别设计 | 设计有效时的因果关系 | 超出干预范围的机制 |
-| 定理/证明 | 假设范围内的形式结论 | 假设外的经验表现 |
+| 定理/证明 | 假设范围内的形式结论 | 未被证明的优化、有限样本恢复或假设外表现 |
 | Negative result/counterexample | 限制 scope，或直接反驳强 claim | 可忽略的“工程细节” |
+
+指标结果、分布性质、总体定理和训练行为是不同命题。例如评分值相同不表示两个参数都达到
+总体最优；一个样本量上的加倍训练预算也不能确定整条最终收敛曲线。假设外的正向观察仍应按
+实际条件报告，不能因无理论保证就删去其科学价值，也不能把它当作定理的外推证明。
 
 ### 7.2 论证层级
 
@@ -250,7 +265,7 @@ A improves accuracy. Therefore, A reduces latency.
 
 ## 8. Section contracts：每节改变读者的哪种认识
 
-先为每节内部填写：
+章节分工不清时，针对受影响的节考虑：
 
 ```text
 reader question
@@ -260,6 +275,10 @@ exit belief
 details allowed here
 details routed elsewhere
 ```
+
+`entry knowledge` 指目标读者已有的知识，不等于作者熟悉的项目背景。依据用户、venue 和稿件
+定位判断读者；局部任务只修影响当前句段理解的缺口。首次用到的不常见术语需有足够定义，
+模糊指代需能回到唯一对象，解释桥需有原稿依据。具体规则见 `rewrite-rules.md` 的“读者前提”。
 
 ### Abstract
 
@@ -310,8 +329,9 @@ details routed elsewhere
 
 ### Supplementary Information
 
-- 放置复现所需但不改变主结论的完整配方、低层异质性和实现覆盖。
-- 主要替代解释的 control、M2–M3 boundary 和反驳 headline 的结果不能只藏在 SI。
+- 放置完整证明、复现配方、低层异质性和实现覆盖；不以压缩为默认目标。
+- 分类讨论、符号核对、局部条件重述服务推导时保留，不因正文已有 proof sketch 就删减。
+- 关键定理条件、主要 control、M2–M3 boundary 和反驳 headline 的结果不能只藏在 SI。
 
 ## 9. 技术细节路由
 
@@ -352,7 +372,7 @@ Target outline 应由 reader-belief dependency 导出，而不是把 reverse out
 6. 解释结果的机制或消融；
 7. 限制适用范围的 boundary。
 
-建立 source-to-target map：
+涉及多处拆并时，可用以下映射防止遗漏条件和引用：
 
 ```text
 source span
@@ -386,6 +406,9 @@ affected citation / figure / table
 
 ## 11. 结构 pass 与语言 pass 分开
 
+先确认结构缺陷；没有缺陷则 target outline 等同现状，跳过结构 pass。已确认的良好结构不因
+进入语言 pass 而重新讨论。
+
 ### 结构 pass
 
 只处理：
@@ -412,6 +435,9 @@ Target outline 稳定后，才执行：
 语言 pass 不能重新改变已经确认的 argument graph。
 
 ## 12. 全文自检
+
+以下用于全文重构。局部修改只检查受影响的命题及直接依赖，按 `SKILL.md` 的比例原则执行，
+不为一个句子的修正重新填写全文框架。
 
 ### Thesis 与动机
 

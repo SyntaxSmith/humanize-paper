@@ -1,132 +1,58 @@
-# 人类顶级论文的声音(校准用)
+# 沿用作者的声音
 
-不是让你模仿句子,而是识别"句子为什么有力",据此判断改写方向。例句取自公开的经典
-ML/AI 论文与 Nature 系方法论文,风格特征真实。
+用来解决一个具体问题：改完的段落单独读很流畅，放回前后文却像另一位作者写的。
+不要求先建风格画像，也不要让所有段落都模仿同一句名作。
 
-**权限栅栏**：本文件只校准 presentation，不覆盖 `SKILL.md` 的 claim 策略。`locked` 下必须保留
-原稿的 modality、scope、因果/相关、比较口径、novelty 和 impact proposition。下面出现的强结果句
-只说明证据充足时的写法，不能作为 `may/suggests/is associated with` 自动升级为
-`shows/demonstrates/causes` 的许可证。若原稿显式 claim 与证据不匹配，保留并交 audit；不要借
-humanization 静默强化、削弱或删除。
+## 参照从哪里来
 
-## 导航
+1. 优先采用作者指定的样段与明确偏好，其次看同稿中功能相同、表达已经清楚的段落。
+   Results 的短问短答未必适合证明，Introduction 的第一人称也不必移植到实验协议。
+2. 只借表达选择，不借事实。样段里出现的任务名、样本量、方法、因果解释、引用和结论强度，
+   都不能充当待改段的证据。原稿只有一段就以这一段为准，不从偶然措辞推断稳定偏好。
+3. 选择对本处有帮助的特征即可：作者习惯从问题还是观察切入？用谁作主语？
+   先给直觉还是先列公式？哪些重复让读者能逐项比较？在哪个事实之后停笔？
+4. 把修改嵌回上下文读一遍。如果突然多了统一的总结、凭空换了人称、把第一手观察改成
+   无主体的结论，或把作者的技术判断改成宣传语，恢复原来的选择。无需向用户报告画像。
 
-- 证据与修辞总规
-- 十个校准特征
-- 节奏、hedge、效率 claim 与语气校准
+## 同一事实，不同写法
 
-## 一条总规:证据越强,修辞越可以安静;证据越弱,越不能用修辞补重量
+以下均为构造例。参照段与待改段来自不同实验，**只改待改段**。
 
-AlphaGeometry:
-> "AlphaGeometry solves 25, outperforming the previous best method that only solves ten problems…"
+参照 A：
 
-没有 `remarkably` / `groundbreaking` / `transformative`。数字和比较对象已经够。
+> What changes if we freeze the encoder? We lose two points on retrieval.
 
----
+参照 B：
 
-## 10 个与 LLM 默认文风差异最大的特征
+> With the encoder frozen, retrieval accuracy falls by two points.
 
-### 1. 敢用极短句提出真正的问题
-ResNet 开篇:
-> "Deeper neural networks are more difficult to train."
+待改段：
 
-没有先说深度学习巨大成功,没有列三个挑战。一个具体矛盾就足以启动论文。LLM 默认更可能
-写 "Despite the remarkable success of increasingly deep neural architectures, effectively
-optimizing such models remains a significant and multifaceted challenge."——更顺,信息更少。
+> It is worth noting that when we remove the cache, latency increases from 12 to 19 ms.
 
-### 2. 用一个决定性结构差异定义方法
-Attention Is All You Need:
-> "We propose a new simple network architecture, the Transformer, based solely on attention
-> mechanisms, dispensing with recurrence and convolutions entirely."
+若相邻消融一直用问答组织，且此段也承担同一功能，可沿用 A：
 
-关键不是 `new`,而是 `based solely on attention` 和 `dispensing with recurrence and
-convolutions`——方法由**可检验的结构选择**定义,不靠模块名堆叠。
+> What changes if we remove the cache? Latency increases from 12 to 19 ms.
 
-### 3. 强 claim 落在命名 benchmark + 具体数字上
-> "On the WMT 2014 English-to-German translation task, our model achieves 28.4 BLEU…"
+若周围是并排报告的实验条件，沿用 B：
 
-AlphaFold:
-> "the first computational method that can regularly predict protein structures with atomic
-> accuracy even in cases in which no similar structure is known."
+> Without the cache, latency increases from 12 to 19 ms.
 
-同时给出对象、条件、强度、难例。LLM 默认常只剩 "significantly outperforms state-of-the-art"。
+若作者只要求删空前缀，保留原句主体即可。不能把 encoder、retrieval 或 two points 带入 cache 实验，
+也不能写成 “the cache prevents redundant computation”：测量没有说明为什么变慢。
 
-### 4. 由观察或研究问题驱动,不由模板驱动
-Chinchilla:
-> "We investigate the optimal model size and number of tokens… under a given compute budget."
-> "We find that current large language models are significantly undertrained…"
+## 不要把有效的重复改掉
 
-问题 → 测量 → 结论,不是"背景 → 挑战 → 提出模块 → 列三项贡献"。
+> 固定采样预算，比较两种策略的覆盖率。固定覆盖率，比较两种策略所需的采样次数。
 
-### 5. 术语普通、稳定,不追求同义词丰富
-ResNet 始终围绕 `residual learning` / `residual function` / `identity mapping`;Transformer
-围绕 `attention` / `encoder` / `decoder`。重复关键术语让概念边界稳定。LLM 反而爱把同一
-东西换成 framework/system/paradigm/architecture,显得词汇丰富却身份模糊。
+两句交换了固定量与观测量。相同句架让读者看见实验设计；改成“从覆盖率和效率两方面综合评估”
+反而抹去了比较条件。对仗本身不构成缺陷。
 
-### 6. 结果句强,范围句谨慎(而且分开)
-GPT-3:
-> "Here we show that scaling up language models greatly improves task-agnostic, few-shot performance…"
-> "we also identify some datasets where GPT-3's few-shot learning still struggles…"
+## 语气与科学边界
 
-测到的直说,未解决的也直说。LLM 默认爱在**每句里同时**放一个强动词和一个 hedge,姿态混乱。
-
-### 7. 允许节奏不对称
-典型人类段落:短问题句 → 一句较长的机制/条件 → 一句数字结论。GenCast 把多个尺度数字塞进
-长句,最后落在:
-> "…in 8 minutes."
-
-人类式 burstiness 是信息设计,不是随机句长。
-
-### 8. 限制具体到失败模式
-GPT-3 不止说 "future work is needed",而指出 few-shot 仍失败的**具体数据集**和大规模网络
-语料带来的方法问题。AlphaFold 把强度限定为 "…in a majority of cases…"。好的 limitation 是
-**边界模型**:读者知道方法在哪些条件下成立、哪些条件下还不行。
-
-### 9. 作者主动决定什么不写
-经典论文有清晰主线,不把每个正确实验都写成同等重要的"贡献":
-- ResNet:degradation problem → residual formulation → depth experiment
-- Transformer:去 recurrence/convolution → attention-only → quality 与并行性
-- GPT-3:scale → in-context learning → 广度与局限
-- AlphaFold:50 年瓶颈 → atomic accuracy → CASP14 与结构生物学意义
-
-这种选择性是自动流水线最难模拟的作者判断。
-
-### 10. 最强结果配最安静的句子
-GNoME:
-> "Our work represents an order-of-magnitude expansion in stable materials known to humanity."
-
-句子短、动词普通、名词强。大话不靠大形容词,靠强 noun phrase。
-
----
-
-## 可复用的节奏与克制手法
-
-**句长节奏**:让长度服从信息负载。短 claim、较长的条件或比较、再落到具体观察是一种常见
-效果，不是必须复刻的三句模板。
-
-**直接结果与 scope 分开**：当原稿已将结果表述为直接观测，或 `evidence-calibrated` 明确授权时，
-可以用强结果句 "AlphaGeometry solves 25…"，再用 "approaching the performance of…" 限定 scope。
-`locked` 下不能据此删除原稿的 hedge。
-
-**宏大句带刹车**:RFdiffusion "…approach and, in some cases, surpass what natural evolution
-has achieved."——`in some cases` 是刹车。
-
-**能用时间/数量/历史说的,不用形容词**:"the 38-year interval between… 1962 and… 2000"
-比 "antibiotic discovery is slow" 有重量。
-
-**efficiency claim 带 hardware + task size**:ProteinMPNN "1.2 sec vs 258.8 sec on a single
-CPU for a 100 residue protein"——防止读者怀疑硬件不公平或任务规模模糊。
-
-**声音太吵的信号**:一页里 remarkably / significantly / substantially / dramatically 出现
-太多,句子就像 grant proposal。保留一两个真正需要 emphasis 的地方。
-
-**confident 不是 arrogant,restrained 不是 timid**:
-| 傲慢 | 更好的自信 |
-|---|---|
-| "Our method revolutionizes medical AI." | 写出实际验证的临床任务、比较对象和范围 |
-| "We solve molecular design." | "zero-shot construction of compound libraries tailored to…" |
-| 胆怯 | 更好的克制 |
-| "Our method may possibly be useful." | `locked` 可压成 "Our method may be useful"；只有原稿已有 anchored benchmark result 且 `evidence-calibrated` 授权时才写 `outperforms` |
-| "The results seem to suggest…" | `evidence-calibrated` 且证据直接时才可写 "These results show…"；`locked` 保留原 modality |
-
-Taste 是**校准过的力度**,不是一味谦卑也不是一味吹。
+- 让具体对象、观测和比较承担信息量，不用强形容词替代证据。必要的强调和导航可以保留。
+- 关键术语重复通常比换同义词好。作者刻意区分的估计量、目标量、模型与系统不能混称。
+- 允许某段停在结果或未解决的问题上。不要固定成“问题—方案—优势—展望”，也不要为了
+  节奏拆开结论与限定它的条件。
+- 参照段使用直接动词，不授权把本段的 `may`、`suggests`、推测机制或定理假设改掉。
+  同样，不因偏爱谨慎语气就把作者已经明确报告的直接结果降为猜测。

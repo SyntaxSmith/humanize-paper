@@ -1,6 +1,7 @@
 # Evidence-calibrated authorial voice：有主次，但不改变证据上限
 
-本文件主要用于 `evidence-calibrated` claim 策略。完整 manuscript 的 source-grounded 结构重建由
+本文件主要用于 `evidence-calibrated` claim 策略，包括 `review-aware` 下已获授权的表达力度校准。
+完整 manuscript 的 source-grounded 结构重建由
 [manuscript-reconstruction.md](manuscript-reconstruction.md) 负责，不需要独立 evidence pack，也
 不应因缺少 evidence pack 降级为局部润色。本文件管理的是 claim 强度、证据校准、materiality 和
 reader-belief，而不是决定是否允许跨节重构。以 `SKILL.md` 的权限与 C0–C9 为上位契约。
@@ -18,18 +19,12 @@ reader belief test：完整阅读证据后，读者可以感到作者做了有�
 
 ## 前置材料
 
-只有拟议操作会提升/降低 claim、改变 modality 或 scope、补充原稿未明确表达的机制，或根据独立
-证据重新 frame favorable/adverse result 时，才进入本策略并确认：
+本策略用于有明确授权的 claim、modality、scope 或证据解释修正。局部修正只需原句、具体问题、
+支撑修正的表格/定理/结果记录及授权，不要求全文 thesis，也不自动获得跨节重排权限。
 
-1. 一句话 thesis；
-2. 最强或最有解释力的证据；
-3. 可压缩内容和不能动的内容；
-4. 目标 venue 与篇幅约束；
-5. 支撑拟议校准或 reframe 的表格、定理、结果摘要或原始记录。
-
-材料不全时停止相关的证据校准，但继续执行 `reconstructive + locked`：可以从完整原稿推断工作性
-thesis，重建动机链，跨节移动已有 claim/evidence，修复原稿的表面 discourse relation，并路由技术
-细节。不要把“不能强化 claim”误解成“不能重建论文结构”。
+全文级校准再结合 thesis、最有解释力的正反证据、不能动的内容和 venue/篇幅约束。已有材料
+足够就直接使用，不让作者重复填写。材料不足时只停止受影响的校准；其他工作按已有授权继续，
+不能因局部纠错受阻而启动全文重构。
 
 ## 三层分离
 
@@ -37,7 +32,7 @@ thesis，重建动机链，跨节移动已有 claim/evidence，修复原稿的�
 |---|---|---|
 | Evidence set | 做了什么、测到什么、证明什么 | 不可改 |
 | Entailment envelope | 证据最多允许断言到哪 | 不可越界 |
-| Presentation policy | 先说什么、放哪、多少篇幅、什么姿态 | `reconstructive` 可优化顺序、位置和篇幅；本模式额外校准 claim 姿态与 framing |
+| Presentation policy | 先说什么、放哪、多少篇幅、什么姿态 | 按结构授权可突出已有证据与比较；本模式额外校准 claim 姿态与解释型 framing |
 
 不要把 presentation policy 写成“把不利信息圆过去”。合法操作必须同时保留事实、scope、
 聚合口径和 material disclosure。
@@ -52,7 +47,8 @@ thesis，重建动机链，跨节移动已有 claim/evidence，修复原稿的�
 4. 适用边界与异质性。
 
 `reconstructive + locked` 已可依据完整稿跨 section 重构、合并重复内容和移动已有证据。本文件
-额外允许的是 evidence-calibrated 的强调、claim 校准与 framing。主要替代解释的 control 至少为
+额外允许的是 evidence-calibrated 的 claim 强度、novelty、scope 与解释型 framing 校准。单纯突出
+已有比较不需要额外 claim 权限。主要替代解释的 control 至少为
 M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述、M0 残留或已在表图完整呈现的低层
 细节。
 
@@ -62,8 +58,8 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 平铺：Across A, B, C, D, and E, the changes are +3.1, +0.4, 0.0, +2.8,
       and -0.6 points, respectively.
 
-有主次：The largest gains occur on A and D (+3.1 and +2.8 points). Changes on
-        B (+0.4), C (0.0), and E (-0.6) are smaller (Table 3).
+有主次：The largest gains occur on A and D (+3.1 and +2.8 points). The change is
+        +0.4 on B, 0.0 on C, and -0.6 on E.
 ```
 
 不要添加“因为 baseline overfits”之类的解释，除非 evidence pack 有对应分析。
@@ -72,18 +68,14 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 
 把模板化道歉改成具体边界；不要把 M2–M3 包装成“orthogonal”或 future work。
 
-推荐形状：先说明该设置在研究设计中的真实功能，再报告范围内成立的结果，最后明确尚未验证
-的外推。三部分都必须能从 evidence pack 定位。
+先交代影响解释的条件，直接报告成立的结果；未验证的外推只在可能误读处说明，不要求每段以
+免责声明收尾。定理假设之外的正向经验信号仍应保留为相应条件下的观察，不能只剩“无理论保证”，
+也不能升级成定理结论。所有解释必须有证据锚点。
 
-```text
-模板化：A major limitation is that the experiments use a synthetic environment.
-
-具体化：The synthetic environment permits controlled interventions on reward sparsity.
-        Whether the result transfers to open-ended environments remains untested.
-```
-
-只有实验确实控制了 reward sparsity 时，才可使用第一句。否则保留中性事实：
-`The experiments use a synthetic environment.`
+例如，原句 “A major limitation is that the experiments use a synthetic environment.” 已经指出
+限制及其重要性。没有进一步材料时直接保留。改成 “We used a synthetic environment.” 会丢掉
+作者对局限的判断。只有记录明确说明未做迁移实验时，才可在授权范围内进一步写出具体边界。
+合成环境本身也不证明某个变量得到了控制。
 
 ### 高风险 frame 及前提
 
@@ -94,7 +86,7 @@ M2，必须留在主文。不要省略任何科学 claim；只压缩重复表述
 | `bridges A to B` | 有显式定理、映射或实验链连接 A 与 B |
 | `orthogonal to the main claim` | 改变该维度不会改变 claim 的真假或适用范围 |
 | `competitive` | 有明确 comparator 和预先说明或社区认可的容差 |
-| `matches` | 有等价标准、置信区间或实质差异阈值 |
+| `matches` | 有明确且有依据的等价或实际可忽略差异标准，比较结果在对应条件下支持该标准；仅有 CI 或差异不显著不够 |
 | `complementary` | 方法确实可与 comparator 共用，而非仅性能较差 |
 | `future work` | 缺失证据不是 headline claim 成立的必要条件 |
 
@@ -116,22 +108,31 @@ improves` 则直接反驳 claim，至少为 M3。不要静态地把“per-seed�
 
 ## Evidence ceiling 与 modality
 
+先判断证据是否支持该种命题，再选择动词强度。结果变化不自动支持机制解释；没有针对机制的
+证据时，把 `establishes the mechanism` 改成 `suggests the mechanism` 仍可能越界。已有授权时
+改为实际获得支持的观察；`locked` 下保留并报告问题，不能用弱动词掩盖缺口。
+
+等价也不能靠措辞获得：若差值的 CI 为 −5 到 +5 个百分点，而有依据的等价界限为 ±1 个百分点，
+该结果不能支持 `matches`。统计等价需由相应分析支持；实际相当需明确适用标准和不确定性。
+不得看完结果后临时发明容差；区间包含零或检验不显著，都不单独证明等价。
+
 | claim 类型 | 最高表述 |
 |---|---|
 | 直接观测 | `achieves/improves/reduces`；必须保留范围与聚合口径 |
 | 统计比较 | `outperforms/exceeds` 需 comparator 与合适 uncertainty；否则写 `higher mean` |
-| 观察性机制 | `supports/is consistent with` |
+| 观察性解释 | 证据确实针对该解释时可用 `supports/is consistent with`；仅有性能变化不能据此补机制 |
 | 因果 | 只有受控干预、识别设计或证明才写 `causes/leads to` |
 | 泛化 | 不超过实际任务、分布、规模、模型与定理假设 |
 
 `locked` 保持原 modality。只有 `evidence-calibrated` 可以把 `may improve` 校准为 `improves`，
-且必须同时满足：结果是直接测量；范围和聚合口径明确；证据锚点进入 ledger；invariant checker
-报出的 modality change 已人工通过。不能把 `associated with` 改成 `drives`，也不能把
-`competitive` 改成 `matches`。
+且必须同时满足：结果是直接测量；范围和聚合口径明确；有可定位的证据锚点。
+若运行 invariant checker，人工核实它报告的变化。不能把 `associated with` 改成 `drives`，
+也不能把 `competitive` 改成 `matches`。
 
 ## Advocacy ledger
 
-每一处证据校准、重排、压缩或 relocation 都在内部记录：
+局部证据校准内部简记原句、证据、授权及修改前后命题即可；语义保持的小改动不建完整 ledger。
+全文级校准或改变证据组织的重构可按以下字段记录，不为每次词句压缩重复填写：
 
 ```text
 source span / affected claim / evidence anchor / evidence ceiling / adverse fact /
@@ -155,7 +156,8 @@ required qualifiers / reader-belief before and after / gate: PASS|BLOCK
 
 ## Authorial safety gate
 
-最好让未参与改写的视角只看 evidence pack、原文、ledger 和 diff 执行。逐项确认：
+复检范围随改动影响而定。局部校准检查原句、直接证据与 diff；全文级校准可请独立视角结合
+ledger 检查以下相关项。不因一次局部纠错重跑全稿审计，不为已核实的判断启动重复审核循环：
 
 1. 数字、符号、单位、baseline、不确定性和实验状态是否保持；
 2. scope、否定、因果/相关、比较方向是否保持或有显式证据授权；
